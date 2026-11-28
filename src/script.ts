@@ -4,13 +4,16 @@ import { type SceneData, sceneData } from './data';
 import { buildDom } from './dom';
 import { GUI } from 'lil-gui';
 
-const renderToSize = (
-  renderer: THREE.WebGLRenderer, 
-  scene: THREE.Object3D<THREE.Object3DEventMap>, 
-  camera: THREE.Camera,
-  sizes: SceneData['sizes'],
-) => {
-  renderer.setSize(sizes.width, sizes.height);
+type RenderEssentials = {
+  renderer: THREE.WebGLRenderer,
+  scene: THREE.Scene,
+  camera: THREE.PerspectiveCamera,
+};
+
+const renderToSize = (renderEssentials: RenderEssentials, sizes: SceneData['sizes']) => {
+  const { renderer, scene, camera } = renderEssentials;
+  const { width, height } = sizes; 
+  renderer.setSize(width, height);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.render(scene, camera);
 };
@@ -19,26 +22,22 @@ const getAspect = (sizes: SceneData['sizes']) => {
   return sizes.width / sizes.height;
 };
 
-const fitToViewport = (renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, sizes: SceneData['sizes']) => () => {
+const fitToViewport = (renderEssentials: RenderEssentials, sizes: SceneData['sizes']) => () => {
   sizes.width = window.innerWidth;
   sizes.height = window.innerHeight;
 
-  camera.aspect = getAspect(sizes);
-  camera.updateProjectionMatrix();
-
-  renderToSize(renderer, scene, camera, sizes);
+  renderEssentials.camera.aspect = getAspect(sizes);
+  renderEssentials.camera.updateProjectionMatrix();
+  renderToSize(renderEssentials, sizes);
 };
 
-const animate = (
-  renderer: THREE.WebGLRenderer, 
-  scene: THREE.Object3D<THREE.Object3DEventMap>, 
-  camera: THREE.Camera, 
-  controls: OrbitControls<THREE.PerspectiveCamera>
-) => {
+const animate = (renderEssentials: RenderEssentials, controls: OrbitControls<THREE.PerspectiveCamera>) => {
   const timer = new THREE.Timer();
 
   const tick = () => {
     timer.update();
+    
+    const { renderer, scene, camera } = renderEssentials;
     controls.update();
     renderer.render(scene, camera)
     window.requestAnimationFrame(tick);
@@ -69,14 +68,14 @@ scene.add(camera);
 const dom = buildDom(sceneData.sizes);
 
 const renderer = new THREE.WebGLRenderer({ canvas: dom.canvas });
-renderToSize(renderer, scene, camera, sceneData.sizes);
+renderToSize({ renderer, scene, camera }, sceneData.sizes);
 
 const controls = new OrbitControls(camera, dom.canvas);
 controls.enableDamping = true;
 
-animate(renderer, scene, camera, controls);
+animate({ renderer, scene, camera }, controls);
 
-window.addEventListener('resize', fitToViewport(renderer, scene, camera, sceneData.sizes));
+window.addEventListener('resize', fitToViewport({ renderer, scene, camera }, sceneData.sizes));
 window.addEventListener('dblclick', toggleFullScreenFor(dom.wrapper));
 
 const tweaksGui = new GUI({
