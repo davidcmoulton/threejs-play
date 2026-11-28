@@ -2,13 +2,9 @@ body {
   margin: 0;
 }
 
-.wrapper {
-  position: relative;
-  background-color: white;
-}
-
-.wrapper > div {
-  position: relative !important;
+.wrapper > .lil-root {
+  position: fixed !important;
+  right: 0;
 }
 
 canvas {
