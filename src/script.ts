@@ -47,7 +47,7 @@ const animate = (
   tick();
 };
 
-const toggleFullScreen = (element: HTMLElement) => () => {
+const toggleFullScreenFor = (element: HTMLElement) => () => {
   if (!document.fullscreenElement) {
     element.requestFullscreen();
   } else {
@@ -77,7 +77,7 @@ controls.enableDamping = true;
 animate(renderer, scene, camera, controls);
 
 window.addEventListener('resize', fitToViewport(renderer, scene, camera, sceneData.sizes));
-window.addEventListener('dblclick', toggleFullScreen(dom.wrapper));
+window.addEventListener('dblclick', toggleFullScreenFor(dom.wrapper));
 
 const tweaksGui = new GUI({
   title: 'Tweaks (\'h\' to toggle)',
