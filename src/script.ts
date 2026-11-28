@@ -1,25 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/Addons.js';
-
-type SceneData = {
-  sizes: {
-    width: number,
-    height: number,
-  },
-  colours: {
-    cube: string,
-  }
-}
-
-const sceneData: SceneData = {
-  sizes: {
-    width: window.innerWidth,
-    height: window.innerHeight
-  },
-  colours: {
-    cube: '#57f7q9',
-  }
-}
+import { type SceneData, sceneData } from './data';
 
 const renderToSize = (
   renderer: THREE.WebGLRenderer, 
