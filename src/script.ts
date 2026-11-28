@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/Addons.js';
 import { type SceneData, sceneData } from './data';
+import { createCanvas } from './dom';
 
 const renderToSize = (
   renderer: THREE.WebGLRenderer, 
@@ -16,19 +17,6 @@ const renderToSize = (
 const getAspect = (sizes: SceneData['sizes']) => {
   return sizes.width / sizes.height;
 };
-
-const createCanvas = (sizes: SceneData['sizes']): HTMLCanvasElement => {
-  const body = document.querySelector('body');
-  if (body === null) {
-    throw new Error ('Can\'t create the canvas');
-  }
-
-  const canvas = document.createElement('canvas');
-  canvas.width = sizes.width;
-  canvas.height = sizes.height;
-  document.querySelector('body')?.appendChild(canvas);
-  return canvas;
-}
 
 const fitToViewport = (renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, sizes: SceneData['sizes']) => () => {
   sizes.width = window.innerWidth;
