@@ -80,11 +80,17 @@ window.addEventListener('resize', fitToViewport(renderer, scene, camera, sceneDa
 window.addEventListener('dblclick', toggleFullScreen(dom.wrapper));
 
 const tweaksGui = new GUI({
-  title: 'Tweaks',
+  title: 'Tweaks (\'h\' to toggle)',
   container: dom.wrapper
 });
 
 tweaksGui.add(mesh.material, 'wireframe');
 tweaksGui.addColor(sceneData.colours, 'cube').onChange(() => {
   mesh.material.color.set(sceneData.colours.cube);
+});
+
+window.addEventListener('keydown', (e) => {
+  if(e.key === 'h') {
+    tweaksGui.show(tweaksGui._hidden);
+  }
 });
