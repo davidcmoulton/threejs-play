@@ -1,5 +1,21 @@
 body {
   margin: 0;
-  position: fixed;
-  overflow: hidden;
+}
+
+.wrapper {
+  position: relative;
+  background-color: white;
+}
+
+.wrapper > div {
+  position: relative !important;
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    outline: none;
 }

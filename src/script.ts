@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/Addons.js';
 import { type SceneData, sceneData } from './data';
-import { createCanvas } from './dom';
+import { buildDom } from './dom';
+import { GUI } from 'lil-gui';
 
 const renderToSize = (
   renderer: THREE.WebGLRenderer, 
@@ -46,9 +47,9 @@ const animate = (
   tick();
 };
 
-const toggleFullScreen = (canvas: HTMLCanvasElement) => () => {
+const toggleFullScreen = (element: HTMLElement) => () => {
   if (!document.fullscreenElement) {
-    canvas.requestFullscreen();
+    element.requestFullscreen();
   } else {
     document.exitFullscreen();
   }
@@ -65,15 +66,22 @@ const camera = new THREE.PerspectiveCamera(75, getAspect(sceneData.sizes), 0.1, 
 camera.position.set(0, 0, 2);
 scene.add(camera);
 
-const canvas = createCanvas(sceneData.sizes);
+const dom = buildDom(sceneData.sizes);
 
-const renderer = new THREE.WebGLRenderer({ canvas });
+const renderer = new THREE.WebGLRenderer({ canvas: dom.canvas });
 renderToSize(renderer, scene, camera, sceneData.sizes);
 
-const controls = new OrbitControls(camera, canvas);
+const controls = new OrbitControls(camera, dom.canvas);
 controls.enableDamping = true;
 
 animate(renderer, scene, camera, controls);
 
 window.addEventListener('resize', fitToViewport(renderer, scene, camera, sceneData.sizes));
-window.addEventListener('dblclick', toggleFullScreen(canvas));
+window.addEventListener('dblclick', toggleFullScreen(dom.wrapper));
+
+const tweaksGui = new GUI({
+  title: 'Tweaks',
+  container: dom.wrapper
+});
+
+tweaksGui.add(mesh.material, 'wireframe');
