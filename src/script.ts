@@ -67,6 +67,14 @@ const animate = (
   tick();
 };
 
+const toggleFullScreen = (canvas: HTMLCanvasElement) => () => {
+  if (!document.fullscreenElement) {
+    canvas.requestFullscreen();
+  } else {
+    document.exitFullscreen();
+  }
+}
+
 const scene = new THREE.Scene();
 
 const geometry = new THREE.BoxGeometry(1, 1, 1, 2, 2, 2);
@@ -89,3 +97,4 @@ controls.enableDamping = true;
 animate(renderer, scene, camera, controls);
 
 window.addEventListener('resize', fitToViewport(renderer, scene, camera, sizes));
+window.addEventListener('dblclick', toggleFullScreen(canvas));
