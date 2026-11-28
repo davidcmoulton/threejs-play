@@ -1,22 +1,32 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/Addons.js';
 
-const sizes = {
+type Sizes = {
+  width: number,
+  height: number,
+};
+
+const sizes: Sizes = {
   width: window.innerWidth,
   height: window.innerHeight
 };
 
-const renderToSize = (sizes: { width: number; height: number; }) => {
+const renderToSize = (
+  renderer: THREE.WebGLRenderer, 
+  scene: THREE.Object3D<THREE.Object3DEventMap>, 
+  camera: THREE.Camera,
+  sizes: Sizes, 
+) => {
   renderer.setSize(sizes.width, sizes.height);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.render(scene, camera);
 };
 
-const getAspect = (sizes: { width: number; height: number; }) => {
+const getAspect = (sizes: Sizes) => {
   return sizes.width / sizes.height;
 };
 
-const createCanvas = (): HTMLCanvasElement => {
+const createCanvas = (sizes: Sizes): HTMLCanvasElement => {
   const body = document.querySelector('body');
   if (body === null) {
     throw new Error ('Can\'t create the canvas');
@@ -29,17 +39,22 @@ const createCanvas = (): HTMLCanvasElement => {
   return canvas;
 }
 
-const fitToViewport = () => {
+const fitToViewport = (renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, sizes: Sizes) => () => {
   sizes.width = window.innerWidth;
   sizes.height = window.innerHeight;
 
   camera.aspect = getAspect(sizes);
   camera.updateProjectionMatrix();
 
-  renderToSize(sizes);
+  renderToSize(renderer, scene, camera, sizes);
 };
 
-const animate = (renderer, controls) => {
+const animate = (
+  renderer: THREE.WebGLRenderer, 
+  scene: THREE.Object3D<THREE.Object3DEventMap>, 
+  camera: THREE.Camera, 
+  controls: OrbitControls<THREE.PerspectiveCamera>
+) => {
   const timer = new THREE.Timer();
 
   const tick = () => {
@@ -52,25 +67,25 @@ const animate = (renderer, controls) => {
   tick();
 };
 
+const scene = new THREE.Scene();
+
 const geometry = new THREE.BoxGeometry(1, 1, 1, 2, 2, 2);
 const material = new THREE.MeshBasicMaterial({ color: '#ff0000', wireframe: true });
 const mesh = new THREE.Mesh(geometry, material);
-
-const scene = new THREE.Scene();
 scene.add(mesh);
 
 const camera = new THREE.PerspectiveCamera(75, getAspect(sizes), 0.1, 100);
 camera.position.set(0, 0, 2);
 scene.add(camera);
 
-const canvas = createCanvas();
+const canvas = createCanvas(sizes);
+
+const renderer = new THREE.WebGLRenderer({ canvas });
+renderToSize(renderer, scene, camera, sizes);
 
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true;
 
-const renderer = new THREE.WebGLRenderer({ canvas });
-renderToSize(sizes);
+animate(renderer, scene, camera, controls);
 
-animate(renderer, controls);
-
-window.addEventListener('resize', fitToViewport);
+window.addEventListener('resize', fitToViewport(renderer, scene, camera, sizes));
