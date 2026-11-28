@@ -3,6 +3,8 @@ body {
 }
 
 .wrapper > .lil-root {
+  /* Required so lil-gui text is visible. Also allows positioning on the RHS.
+     (Happened by default, but using .wrapper as the container has changed that for some reason. */
   position: fixed !important;
   right: 0;
 }
