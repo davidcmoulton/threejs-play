@@ -85,3 +85,6 @@ const tweaksGui = new GUI({
 });
 
 tweaksGui.add(mesh.material, 'wireframe');
+tweaksGui.addColor(sceneData.colours, 'cube').onChange(() => {
+  mesh.material.color.set(sceneData.colours.cube);
+});
