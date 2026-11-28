@@ -7,9 +7,7 @@ type SceneData = {
     height: number,
   },
   colours: {
-    defaults: {
-      cube: string,
-    }
+    cube: string,
   }
 }
 
@@ -19,9 +17,7 @@ const sceneData: SceneData = {
     height: window.innerHeight
   },
   colours: {
-    defaults: {
-      cube: '#57f7q9',
-    }
+    cube: '#57f7q9',
   }
 }
 
@@ -92,7 +88,7 @@ const toggleFullScreen = (canvas: HTMLCanvasElement) => () => {
 const scene = new THREE.Scene();
 
 const geometry = new THREE.BoxGeometry(1, 1, 1, 2, 2, 2);
-const material = new THREE.MeshBasicMaterial({ color: sceneData.colours.defaults.cube, wireframe: true });
+const material = new THREE.MeshBasicMaterial({ color: sceneData.colours.cube, wireframe: true });
 const mesh = new THREE.Mesh(geometry, material);
 scene.add(mesh);
 
