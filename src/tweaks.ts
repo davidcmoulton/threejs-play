@@ -49,10 +49,7 @@ export const buildTweaksGui = (container: HTMLElement, mesh: THREE.Mesh<THREE.Bo
           .min(- 3)
           .max(3)
           .step(0.01)
-          .name('tracking')
-          .onFinishChange(() => {
-
-          });
+          .name('tracking');
 
   tweaksGui.add(mesh.position, 'z')
           .min(-3)
