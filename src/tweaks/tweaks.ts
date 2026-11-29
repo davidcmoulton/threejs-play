@@ -3,12 +3,15 @@ import * as THREE from "three";
 import { sceneData } from "../data";
 import * as geometry from '../geometry';
 import * as spin from './spin';
+import * as tweaksGeometry from './geometry';
 
-export type TweaksData = {
-  geometries: {
+export type TweaksGeometriesData = {
     supported: Array<geometry.SupportedGeometry>,
     current: geometry.SupportedGeometry,
-  },
+  };
+
+export type TweaksData = {
+  geometries: TweaksGeometriesData,
   subdivisions: number,
 };
 
@@ -37,21 +40,6 @@ export const buildTweaksGui = (container: HTMLElement, mesh: THREE.Mesh<THREE.Bu
   const updateColor = () => { mesh.material.color.set(sceneData.colours.cube);};
   tweaksGui.addColor(sceneData.colours, 'cube').onChange(updateColor);
 
-  const collapseIrreleventGeometryControllers = () => {
-    if (tweaksData.geometries.current === 'capsule') {
-      boxFolder.close();
-      capsuleFolder.open();
-    } else {
-      boxFolder.open();
-      capsuleFolder.open();
-
-    }
-  };
-  const changeGeometry = () => {
-    mesh.geometry = geometry.create(tweaksData.geometries.current);
-    collapseIrreleventGeometryControllers();
-  };
-
   tweaksGui.add(mesh.material, 'wireframe');
 
   tweaksGui.add(mesh.position, 'y')
@@ -72,10 +60,6 @@ export const buildTweaksGui = (container: HTMLElement, mesh: THREE.Mesh<THREE.Bu
            .step(0.01)
            .name('In yer FACE!');
 
-  tweaksGui.add(tweaksData.geometries, 'current', tweaksData.geometries.supported)
-           .name('Current geometry')
-           .onChange(changeGeometry);
-
   const updateSubdivisions = () => {
     mesh.geometry.dispose();
     mesh.geometry = geometry.create('box');
@@ -89,6 +73,10 @@ export const buildTweaksGui = (container: HTMLElement, mesh: THREE.Mesh<THREE.Bu
   };
 
   const boxFolder = tweaksGui.addFolder('Box geometry');
+  const capsuleFolder = tweaksGui.addFolder('Capsule geometry');
+
+  tweaksGeometry.buildGui(mesh, tweaksGui, tweaksData.geometries, boxFolder, capsuleFolder);
+
   boxFolder.add(sceneData.subdivisions, 'x')
            .min(1)
            .max(20)
@@ -117,7 +105,6 @@ export const buildTweaksGui = (container: HTMLElement, mesh: THREE.Mesh<THREE.Bu
            .name('subdivisions (x,y,z)')
            .onFinishChange(updateAllSubdivisions);
 
-  const capsuleFolder = tweaksGui.addFolder('Capsule geometry');
 
   spin.buildGui(mesh, tweaksGui);
 }
