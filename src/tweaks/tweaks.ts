@@ -1,30 +1,10 @@
 import GUI from "lil-gui";
 import * as THREE from "three";
 import { sceneData } from "../data";
-import * as geometry from '../geometry';
 import * as spin from './spin';
 import * as tweaksGeometry from './geometry';
 
-export type TweaksGeometriesData = {
-    supported: Array<geometry.SupportedGeometry>,
-    current: geometry.SupportedGeometry,
-  };
-
-export type TweaksData = {
-  geometries: TweaksGeometriesData,
-  subdivisions: number,
-};
-
 export const buildTweaksGui = (container: HTMLElement, mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial, THREE.Object3DEventMap>) => {
-
-  const tweaksData: TweaksData =  {
-    geometries: {
-      supported: ['box', 'capsule'],
-      current: 'box'
-    },
-    subdivisions: sceneData.subdivisions.x
-  };
-  
   const tweaksGui = new GUI({
     title: 'Tweaks (\'h\' to toggle)',
     container
@@ -59,52 +39,8 @@ export const buildTweaksGui = (container: HTMLElement, mesh: THREE.Mesh<THREE.Bu
            .max(3)
            .step(0.01)
            .name('In yer FACE!');
-
-  const updateSubdivisions = () => {
-    mesh.geometry.dispose();
-    mesh.geometry = geometry.create('box');
-  };
-
-  const updateAllSubdivisions = () => {
-    sceneData.subdivisions.x = tweaksData.subdivisions;
-    sceneData.subdivisions.y = tweaksData.subdivisions;
-    sceneData.subdivisions.z = tweaksData.subdivisions;
-    updateSubdivisions();
-  };
-
-  const boxFolder = tweaksGui.addFolder('Box geometry');
-  const capsuleFolder = tweaksGui.addFolder('Capsule geometry');
-
-  tweaksGeometry.buildGui(mesh, tweaksGui, tweaksData.geometries, boxFolder, capsuleFolder);
-
-  boxFolder.add(sceneData.subdivisions, 'x')
-           .min(1)
-           .max(20)
-           .step(1)
-           .name('subdivisions X')
-           .onFinishChange(updateSubdivisions);
-
-  boxFolder.add(sceneData.subdivisions, 'y')
-           .min(1)
-           .max(20)
-           .step(1)
-           .name('subdivisions Y')
-           .onFinishChange(updateSubdivisions);
-
-  boxFolder.add(sceneData.subdivisions, 'z')
-           .min(1)
-           .max(20)
-           .step(1)
-           .name('subdivisions Z')
-           .onFinishChange(updateSubdivisions);
-
-  boxFolder.add(tweaksData, 'subdivisions')
-           .min(1)
-           .max(20)
-           .step(1)
-           .name('subdivisions (x,y,z)')
-           .onFinishChange(updateAllSubdivisions);
-
+  
+  tweaksGeometry.buildGui(mesh, tweaksGui);
 
   spin.buildGui(mesh, tweaksGui);
 }
