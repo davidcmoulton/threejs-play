@@ -2,7 +2,7 @@ import GUI from "lil-gui";
 import * as THREE from "three";
 import { sceneData } from "../data";
 import * as spinGui from './spin';
-import * as geometryGui from './geometry';
+import * as geometryGui from './geometry/';
 
 export const buildTweaksGui = (container: HTMLElement, mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial, THREE.Object3DEventMap>) => {
   const tweaksGui = new GUI({
