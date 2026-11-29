@@ -20,3 +20,7 @@ clean:
 .PHONY: clobber
 clobber: clean
 	rm -rf node_modules
+
+.PHONY: watch
+watch:
+	pnpm tsc --watch --noEmit
