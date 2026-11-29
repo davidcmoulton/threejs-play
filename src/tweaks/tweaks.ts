@@ -9,7 +9,6 @@ export type TweaksData = {
     supported: Array<geometry.SupportedGeometry>,
     current: geometry.SupportedGeometry,
   },
-  spinFunctions: spin.SpinFunctions,
   subdivisions: number,
 };
 
@@ -20,7 +19,6 @@ export const buildTweaksGui = (container: HTMLElement, mesh: THREE.Mesh<THREE.Bu
       supported: ['box', 'capsule'],
       current: 'box'
     },
-    spinFunctions: spin.buildSpinFunctions(mesh),
     subdivisions: sceneData.subdivisions.x
   };
   
@@ -121,8 +119,5 @@ export const buildTweaksGui = (container: HTMLElement, mesh: THREE.Mesh<THREE.Bu
 
   const capsuleFolder = tweaksGui.addFolder('Capsule geometry');
 
-  Object.keys(tweaksData.spinFunctions).forEach((k) => {
-    const spinFunction = tweaksData.spinFunctions[k as keyof spin.SpinFunctions]
-    tweaksGui.add(spinFunction, 'fn').name(spinFunction.name);
-  });
-  }
+  spin.buildGui(mesh, tweaksGui);
+}
