@@ -4,7 +4,7 @@ import { sceneData } from "./data";
 import gsap from "gsap";
 import * as geometry from './geometry';
 
-export const buildTweaksGui = (container: HTMLElement, mesh: THREE.Mesh<THREE.BoxGeometry, THREE.MeshBasicMaterial, THREE.Object3DEventMap>) => {
+export const buildTweaksGui = (container: HTMLElement, mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial, THREE.Object3DEventMap>) => {
   const spinOnce = (axis: 'x' | 'y' | 'z', direction: 'positive' | 'negative') => () => {
     let spin = Math.PI * 2;;
     if (direction === 'negative') {
@@ -13,7 +13,25 @@ export const buildTweaksGui = (container: HTMLElement, mesh: THREE.Mesh<THREE.Bo
     gsap.to(mesh.rotation, { duration: 1, [axis]: mesh.rotation[axis] + spin });
   };
 
-  const tweaksData =  {
+  type TweaksData = {
+    geometries: {
+      supported: Array<geometry.SupportedGeometry>,
+      current: geometry.SupportedGeometry,
+    },
+    spinClockwise: () => void,
+    spinAnticlockwise: () => void,
+    spinForwards: () => void,
+    spinBackwards: () => void,
+    spinRight: () => void,
+    spinLeft: () => void,
+    subdivisions: number,
+  };
+
+  const tweaksData: TweaksData =  {
+    geometries: {
+      supported: ['box', 'capsule'],
+      current: 'box'
+    },
     spinClockwise: spinOnce('y', 'positive'),
     spinAnticlockwise: spinOnce('y', 'negative'),
     spinForwards: spinOnce('x', 'positive'),
@@ -38,6 +56,18 @@ export const buildTweaksGui = (container: HTMLElement, mesh: THREE.Mesh<THREE.Bo
   const updateColor = () => { mesh.material.color.set(sceneData.colours.cube);};
   tweaksGui.addColor(sceneData.colours, 'cube').onChange(updateColor);
 
+  const hideIrreleventGeometryControllers = () => {
+    if (tweaksData.geometries.current === 'capsule') {
+      boxFolder.hide();
+    } else {
+      boxFolder.show();
+    }
+  };
+  const changeGeometry = () => {
+    mesh.geometry = geometry.create(tweaksData.geometries.current);
+    hideIrreleventGeometryControllers();
+  };
+
   tweaksGui.add(mesh.material, 'wireframe');
 
   tweaksGui.add(mesh.position, 'y')
@@ -57,6 +87,10 @@ export const buildTweaksGui = (container: HTMLElement, mesh: THREE.Mesh<THREE.Bo
           .max(3)
           .step(0.01)
           .name('In yer FACE!');
+
+  tweaksGui.add(tweaksData.geometries, 'current', tweaksData.geometries.supported)
+           .name('Current geometry')
+           .onChange(changeGeometry);
 
   const updateSubdivisions = () => {
     mesh.geometry.dispose();

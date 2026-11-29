@@ -9,16 +9,16 @@ const createBoxGeometry = () => {
 };
 
 const createCapsuleGeometry = () => {
-  new THREE.CapsuleGeometry();
+  return new THREE.CapsuleGeometry();
 };
 
-type SupportedGeometry = 'box' | 'capsule';
+export type SupportedGeometry = 'box' | 'capsule';
 
-export const create = (geometry: SupportedGeometry) => {
+export const create = (geometry: SupportedGeometry): THREE.BufferGeometry => {
   switch(geometry) {
-    case 'box':
-      return createBoxGeometry();
     case 'capsule':
       return createCapsuleGeometry();
+    case 'box':
+      return createBoxGeometry();
 };
 };
