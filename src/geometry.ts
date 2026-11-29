@@ -3,13 +3,23 @@ import { sceneData } from './data';
 
 const createBoxGeometry = () => {
   return new THREE.BoxGeometry(
-    1, 1, 1,
-    sceneData.subdivisions.x, sceneData.subdivisions.y, sceneData.subdivisions.z
+    sceneData.geometry.box.width,
+    sceneData.geometry.box.height,
+    sceneData.geometry.box.depth,
+    sceneData.geometry.box.subdivisions.x, 
+    sceneData.geometry.box.subdivisions.y,
+    sceneData.geometry.box.subdivisions.z,
   );
 };
 
 const createCapsuleGeometry = () => {
-  return new THREE.CapsuleGeometry(1, 1, 4, 8, 1);
+  return new THREE.CapsuleGeometry(
+    sceneData.geometry.capsule.radius,
+    sceneData.geometry.capsule.height,
+    sceneData.geometry.capsule.capSegments,
+    sceneData.geometry.capsule.radialSegments,
+    sceneData.geometry.capsule.heightSegments,
+  );
 };
 
 export type SupportedGeometry = 'box' | 'capsule';
