@@ -121,11 +121,8 @@ export const buildTweaksGui = (container: HTMLElement, mesh: THREE.Mesh<THREE.Bu
 
   const capsuleFolder = tweaksGui.addFolder('Capsule geometry');
 
-  tweaksGui.add(tweaksData.spinFunctions.spinClockwise, 'fn').name(tweaksData.spinFunctions.spinClockwise.label);
-  tweaksGui.add(tweaksData.spinFunctions.spinAnticlockwise, 'fn').name(tweaksData.spinFunctions.spinAnticlockwise.label);
-  tweaksGui.add(tweaksData.spinFunctions.spinForwards, 'fn').name(tweaksData.spinFunctions.spinForwards.label);
-  tweaksGui.add(tweaksData.spinFunctions.spinBackwards, 'fn').name(tweaksData.spinFunctions.spinBackwards.label);
-  tweaksGui.add(tweaksData.spinFunctions.spinRight, 'fn').name(tweaksData.spinFunctions.spinRight.label);
-  tweaksGui.add(tweaksData.spinFunctions.spinLeft, 'fn').name(tweaksData.spinFunctions.spinLeft.label);
-
-};
+  Object.keys(tweaksData.spinFunctions).forEach((k) => {
+    const spinFunction = tweaksData.spinFunctions[k as keyof spin.SpinFunctions]
+    tweaksGui.add(spinFunction, 'fn').name(spinFunction.name);
+  });
+  }
