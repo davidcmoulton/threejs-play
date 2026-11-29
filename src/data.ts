@@ -4,6 +4,11 @@ export type SceneData = {
   sizes: Sizes,
   colours: {
     cube: string,
+  },
+  subdivisions: {
+    x: number,
+    y: number,
+    z: number,
   }
 }
 
@@ -14,5 +19,11 @@ export const sceneData: SceneData = {
   },
   colours: {
     cube: '#54ff44',
+  },
+  subdivisions: {
+    x: 2,
+    y: 2,
+    z: 2,
   }
+
 }
