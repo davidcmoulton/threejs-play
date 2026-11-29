@@ -3,6 +3,7 @@ import { normalizePath } from 'vite'
 export default {
     root: 'src/', // Sources files (typically where index.html is)
     publicDir: '../static/', // Path from "root" to static assets (files that are served as they are)
+    base: '/threejs-play/',
     server:
     {
         open: true,
