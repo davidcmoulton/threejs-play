@@ -1,8 +1,8 @@
 import GUI from "lil-gui";
 import * as THREE from "three";
 import { sceneData } from "../data";
-import * as spin from './spin';
-import * as tweaksGeometry from './geometry';
+import * as spinGui from './spin';
+import * as geometryGui from './geometry';
 
 export const buildTweaksGui = (container: HTMLElement, mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial, THREE.Object3DEventMap>) => {
   const tweaksGui = new GUI({
@@ -40,7 +40,6 @@ export const buildTweaksGui = (container: HTMLElement, mesh: THREE.Mesh<THREE.Bu
            .step(0.01)
            .name('In yer FACE!');
   
-  tweaksGeometry.buildGui(mesh, tweaksGui);
-
-  spin.buildGui(mesh, tweaksGui);
+  geometryGui.build(mesh, tweaksGui);
+  spinGui.build(mesh, tweaksGui);
 }

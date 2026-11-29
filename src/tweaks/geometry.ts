@@ -3,22 +3,24 @@ import * as geometry from '../geometry';
 import GUI from "lil-gui";
 import { sceneData } from "../data";
 
-type TweaksGeometriesData = {
+type Data = {
+  geometries: {
     supported: Array<geometry.SupportedGeometry>,
     current: geometry.SupportedGeometry,
-  };
-
-type Data = {
-  geometries: TweaksGeometriesData,
-  subdivisions: number,
+    box: {
+      subdivisions: number,
+    },
+  },
 };
 
 const data: Data = {
   geometries: {
     supported: ['box', 'capsule'],
-    current: 'box'
+    current: 'box',
+    box: {
+      subdivisions: sceneData.subdivisions.x
+    },
   },
-  subdivisions: sceneData.subdivisions.x
 };
 
 const collapseIrreleventGeometryControllers = (
@@ -49,49 +51,48 @@ const updateBoxSubdivisions = (mesh: THREE.Mesh<THREE.BufferGeometry, THREE.Mesh
 };
 
 const updateAllBoxSubdivisions = (mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial, THREE.Object3DEventMap>) => {
-  sceneData.subdivisions.x = data.subdivisions;
-  sceneData.subdivisions.y = data.subdivisions;
-  sceneData.subdivisions.z = data.subdivisions;
+  sceneData.subdivisions.x = data.geometries.box.subdivisions;
+  sceneData.subdivisions.y = data.geometries.box.subdivisions;
+  sceneData.subdivisions.z = data.geometries.box.subdivisions;
   updateBoxSubdivisions(mesh);
 };
 
 
-export const buildGui = (
+export const build = (
   mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial, THREE.Object3DEventMap>,
   tweaksGui: GUI,
 ) => {
 
   const boxFolder = tweaksGui.addFolder('Box geometry');
-  const capsuleFolder = tweaksGui.addFolder('Capsule geometry');
+  boxFolder.add(sceneData.subdivisions, 'x')
+            .min(1)
+            .max(20)
+            .step(1)
+            .name('subdivisions X')
+            .onFinishChange(updateBoxSubdivisions(mesh));
 
-    boxFolder.add(sceneData.subdivisions, 'x')
-             .min(1)
-             .max(20)
-             .step(1)
-             .name('subdivisions X')
-             .onFinishChange(updateBoxSubdivisions(mesh));
+  boxFolder.add(sceneData.subdivisions, 'y')
+            .min(1)
+            .max(20)
+            .step(1)
+            .name('subdivisions Y')
+            .onFinishChange(updateBoxSubdivisions(mesh));
+
+  boxFolder.add(sceneData.subdivisions, 'z')
+            .min(1)
+            .max(20)
+            .step(1)
+            .name('subdivisions Z')
+            .onFinishChange(updateBoxSubdivisions(mesh));
+
+  boxFolder.add(data.geometries.box, 'subdivisions')
+            .min(1)
+            .max(20)
+            .step(1)
+            .name('subdivisions (x,y,z)')
+            .onFinishChange(updateAllBoxSubdivisions);
   
-    boxFolder.add(sceneData.subdivisions, 'y')
-             .min(1)
-             .max(20)
-             .step(1)
-             .name('subdivisions Y')
-             .onFinishChange(updateBoxSubdivisions(mesh));
-  
-    boxFolder.add(sceneData.subdivisions, 'z')
-             .min(1)
-             .max(20)
-             .step(1)
-             .name('subdivisions Z')
-             .onFinishChange(updateBoxSubdivisions(mesh));
-  
-    boxFolder.add(data, 'subdivisions')
-             .min(1)
-             .max(20)
-             .step(1)
-             .name('subdivisions (x,y,z)')
-             .onFinishChange(updateAllBoxSubdivisions);
-  
+  const capsuleFolder = tweaksGui.addFolder('Capsule geometry');
 
   tweaksGui.add(data.geometries, 'current', data.geometries.supported)
            .name('Current geometry')

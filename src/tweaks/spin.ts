@@ -24,7 +24,7 @@ type SpinFunctions = {
   spinLeft: SpinFunction,
 };
 
-export const buildGui = (
+export const build = (
   mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial, THREE.Object3DEventMap>,
   tweaksGui: GUI,
 ): void => {
