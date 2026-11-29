@@ -1,6 +1,7 @@
 import GUI from "lil-gui";
 import * as THREE from "three";
 import { sceneData } from "./data";
+import gsap from "gsap";
 
 export const buildTweaksGui = (container: HTMLElement, mesh: THREE.Mesh<THREE.BoxGeometry, THREE.MeshBasicMaterial, THREE.Object3DEventMap>) => {
   const tweaksGui = new GUI({
