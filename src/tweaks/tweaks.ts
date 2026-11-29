@@ -55,22 +55,22 @@ export const buildTweaksGui = (container: HTMLElement, mesh: THREE.Mesh<THREE.Bu
   tweaksGui.add(mesh.material, 'wireframe');
 
   tweaksGui.add(mesh.position, 'y')
-          .min(- 3)
-          .max(3)
-          .step(0.01)
-          .name('elevation');
+           .min(-3)
+           .max(3)
+           .step(0.01)
+           .name('elevation');
 
   tweaksGui.add(mesh.position, 'x')
-          .min(- 3)
-          .max(3)
-          .step(0.01)
-          .name('tracking');
+           .min(-3)
+           .max(3)
+           .step(0.01)
+           .name('tracking');
 
   tweaksGui.add(mesh.position, 'z')
-          .min(-3)
-          .max(3)
-          .step(0.01)
-          .name('In yer FACE!');
+           .min(-3)
+           .max(3)
+           .step(0.01)
+           .name('In yer FACE!');
 
   tweaksGui.add(tweaksData.geometries, 'current', tweaksData.geometries.supported)
            .name('Current geometry')
@@ -90,32 +90,32 @@ export const buildTweaksGui = (container: HTMLElement, mesh: THREE.Mesh<THREE.Bu
 
   const boxFolder = tweaksGui.addFolder('Box geometry');
   boxFolder.add(sceneData.subdivisions, 'x')
-          .min(1)
-          .max(20)
-          .step(1)
-          .name('subdivisions X')
-          .onFinishChange(updateSubdivisions);
+           .min(1)
+           .max(20)
+           .step(1)
+           .name('subdivisions X')
+           .onFinishChange(updateSubdivisions);
 
   boxFolder.add(sceneData.subdivisions, 'y')
-          .min(1)
-          .max(20)
-          .step(1)
-          .name('subdivisions Y')
-          .onFinishChange(updateSubdivisions);
+           .min(1)
+           .max(20)
+           .step(1)
+           .name('subdivisions Y')
+           .onFinishChange(updateSubdivisions);
 
   boxFolder.add(sceneData.subdivisions, 'z')
-          .min(1)
-          .max(20)
-          .step(1)
-          .name('subdivisions Z')
-          .onFinishChange(updateSubdivisions);
+           .min(1)
+           .max(20)
+           .step(1)
+           .name('subdivisions Z')
+           .onFinishChange(updateSubdivisions);
 
   boxFolder.add(tweaksData, 'subdivisions')
-          .min(1)
-          .max(20)
-          .step(1)
-          .name('subdivisions (x,y,z)')
-          .onFinishChange(updateAllSubdivisions);
+           .min(1)
+           .max(20)
+           .step(1)
+           .name('subdivisions (x,y,z)')
+           .onFinishChange(updateAllSubdivisions);
 
   const capsuleFolder = tweaksGui.addFolder('Capsule geometry');
 
