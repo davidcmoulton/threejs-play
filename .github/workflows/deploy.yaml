@@ -29,12 +29,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
-      - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/checkout@v6
+        uses: pnpm/setup@v1
         with:
-          node-version: lts/*
-          cache: 'pnpm'
+          version: 12
+          runtime: node@24
+          cache: true
       - name: Install dependencies
         run: pnpm ci
       - name: Build
