@@ -70,28 +70,29 @@ export const buildTweaksGui = (container: HTMLElement, mesh: THREE.Mesh<THREE.Bo
     updateSubdivisions();
   };
 
-  tweaksGui.add(sceneData.subdivisions, 'x')
+  const boxFolder = tweaksGui.addFolder('Box geometry');
+  boxFolder.add(sceneData.subdivisions, 'x')
           .min(1)
           .max(20)
           .step(1)
           .name('subdivisions X')
           .onFinishChange(updateSubdivisions);
 
-  tweaksGui.add(sceneData.subdivisions, 'y')
+  boxFolder.add(sceneData.subdivisions, 'y')
           .min(1)
           .max(20)
           .step(1)
           .name('subdivisions Y')
           .onFinishChange(updateSubdivisions);
 
-  tweaksGui.add(sceneData.subdivisions, 'z')
+  boxFolder.add(sceneData.subdivisions, 'z')
           .min(1)
           .max(20)
           .step(1)
           .name('subdivisions Z')
           .onFinishChange(updateSubdivisions);
 
-  tweaksGui.add(tweaksData, 'subdivisions')
+  boxFolder.add(tweaksData, 'subdivisions')
           .min(1)
           .max(20)
           .step(1)
