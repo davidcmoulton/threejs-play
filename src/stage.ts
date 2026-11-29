@@ -59,11 +59,20 @@ const toggleFullScreenFor = (element: HTMLElement) => () => {
   }
 }
 
+type SupportedGeometries = 'box'
+
+const createGeometry = (geometry: SupportedGeometries) => {
+  switch(geometry) {
+    case 'box':
+      return new THREE.BoxGeometry(
+        1, 1, 1,
+        sceneData.subdivisions.x, sceneData.subdivisions.y, sceneData.subdivisions.z );
+  }
+};
+
 const scene = new THREE.Scene();
 
-const geometry = new THREE.BoxGeometry(
-  1, 1, 1,
-  sceneData.subdivisions.x, sceneData.subdivisions.y, sceneData.subdivisions.z );
+const geometry = createGeometry('box');
 const material = new THREE.MeshBasicMaterial({ color: sceneData.colours.cube, wireframe: true });
 const mesh = new THREE.Mesh(geometry, material);
 scene.add(mesh);
