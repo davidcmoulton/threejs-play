@@ -1,8 +1,14 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/Addons.js';
-import { type SceneData, sceneData } from './data';
+import { sceneData } from './data';
 import { buildDom } from './dom';
 import { GUI } from 'lil-gui';
+import gsap from 'gsap';
+
+export type Sizes = {
+  width: number,
+  height: number,
+};
 
 type RenderEssentials = {
   renderer: THREE.WebGLRenderer,
@@ -10,7 +16,7 @@ type RenderEssentials = {
   camera: THREE.PerspectiveCamera,
 };
 
-const renderToSize = (renderEssentials: RenderEssentials, sizes: SceneData['sizes']) => {
+const renderToSize = (renderEssentials: RenderEssentials, sizes: Sizes) => {
   const { renderer, scene, camera } = renderEssentials;
   const { width, height } = sizes; 
   renderer.setSize(width, height);
@@ -18,11 +24,11 @@ const renderToSize = (renderEssentials: RenderEssentials, sizes: SceneData['size
   renderer.render(scene, camera);
 };
 
-const getAspect = (sizes: SceneData['sizes']) => {
+const getAspect = (sizes: Sizes) => {
   return sizes.width / sizes.height;
 };
 
-const fitToViewport = (renderEssentials: RenderEssentials, sizes: SceneData['sizes']) => () => {
+const fitToViewport = (renderEssentials: RenderEssentials, sizes: Sizes) => () => {
   sizes.width = window.innerWidth;
   sizes.height = window.innerHeight;
 
@@ -83,13 +89,61 @@ const tweaksGui = new GUI({
   container: dom.wrapper
 });
 
-tweaksGui.add(mesh.material, 'wireframe');
-tweaksGui.addColor(sceneData.colours, 'cube').onChange(() => {
-  mesh.material.color.set(sceneData.colours.cube);
-});
-
-window.addEventListener('keydown', (e) => {
+const toggleTweaksGuiVisibilityOnHPress =  (e: KeyboardEvent) => {
   if(e.key === 'h') {
     tweaksGui.show(tweaksGui._hidden);
   }
-});
+};
+window.addEventListener('keydown', toggleTweaksGuiVisibilityOnHPress);
+
+const updateColor = () => { mesh.material.color.set(sceneData.colours.cube);};
+tweaksGui.addColor(sceneData.colours, 'cube').onChange(updateColor);
+
+tweaksGui.add(mesh.material, 'wireframe');
+
+tweaksGui.add(mesh.position, 'y')
+         .min(- 3)
+         .max(3)
+         .step(0.01)
+         .name('elevation');
+
+tweaksGui.add(mesh.position, 'x')
+         .min(- 3)
+         .max(3)
+         .step(0.01)
+         .name('tracking')
+         .onFinishChange(() => {
+
+         });
+
+tweaksGui.add(mesh.position, 'z')
+         .min(-3)
+         .max(3)
+         .step(0.01)
+         .name('In yer FACE!');
+
+         
+const spinOnce = (axis: 'x' | 'y' | 'z', direction: 'positive' | 'negative') => () => {
+  let spin = Math.PI * 2;;
+  if (direction === 'negative') {
+    spin = Math.PI * -2;
+  }
+
+  gsap.to(mesh.rotation, { duration: 1, [axis]: mesh.rotation[axis] + spin });
+};
+
+const tweaksData =  {
+  spinClockwise: spinOnce('y', 'positive'),
+  spinAnticlockwise: spinOnce('y', 'negative'),
+  spinForwards: spinOnce('x', 'positive'),
+  spinBackwards: spinOnce('x', 'negative'),
+  spinRight: spinOnce('z', 'negative'),
+  spinLeft: spinOnce('z', 'positive'),
+  
+};
+tweaksGui.add(tweaksData, 'spinClockwise').name('Spin clockwise');
+tweaksGui.add(tweaksData, 'spinAnticlockwise').name('Spin anticlockwise');
+tweaksGui.add(tweaksData, 'spinForwards').name('Spin forwards');
+tweaksGui.add(tweaksData, 'spinBackwards').name('Spin backwards');
+tweaksGui.add(tweaksData, 'spinRight').name('Spin right');
+tweaksGui.add(tweaksData, 'spinLeft').name('Spin left');

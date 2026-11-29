@@ -1,8 +1,7 @@
+import { type Sizes } from "./stage"
+
 export type SceneData = {
-  sizes: {
-    width: number,
-    height: number,
-  },
+  sizes: Sizes,
   colours: {
     cube: string,
   }
