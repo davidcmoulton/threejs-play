@@ -3,6 +3,7 @@ import { OrbitControls } from 'three/examples/jsm/Addons.js';
 import { sceneData } from './data';
 import { buildDom } from './dom';
 import { buildTweaksGui } from './tweaks';
+import * as geometry from './geometry';
 
 export type Sizes = {
   width: number,
@@ -59,22 +60,11 @@ const toggleFullScreenFor = (element: HTMLElement) => () => {
   }
 }
 
-type SupportedGeometries = 'box'
-
-const createGeometry = (geometry: SupportedGeometries) => {
-  switch(geometry) {
-    case 'box':
-      return new THREE.BoxGeometry(
-        1, 1, 1,
-        sceneData.subdivisions.x, sceneData.subdivisions.y, sceneData.subdivisions.z );
-  }
-};
-
 const scene = new THREE.Scene();
 
-const geometry = createGeometry('box');
+const boxGeometry = geometry.create('box');
 const material = new THREE.MeshBasicMaterial({ color: sceneData.colours.cube, wireframe: true });
-const mesh = new THREE.Mesh(geometry, material);
+const mesh = new THREE.Mesh(boxGeometry, material);
 scene.add(mesh);
 
 const camera = new THREE.PerspectiveCamera(75, getAspect(sceneData.sizes), 0.1, 100);

@@ -2,6 +2,7 @@ import GUI from "lil-gui";
 import * as THREE from "three";
 import { sceneData } from "./data";
 import gsap from "gsap";
+import * as geometry from './geometry';
 
 export const buildTweaksGui = (container: HTMLElement, mesh: THREE.Mesh<THREE.BoxGeometry, THREE.MeshBasicMaterial, THREE.Object3DEventMap>) => {
   const spinOnce = (axis: 'x' | 'y' | 'z', direction: 'positive' | 'negative') => () => {
@@ -59,11 +60,7 @@ export const buildTweaksGui = (container: HTMLElement, mesh: THREE.Mesh<THREE.Bo
 
   const updateSubdivisions = () => {
     mesh.geometry.dispose();
-    const subdivisions = sceneData.subdivisions;
-    mesh.geometry = new THREE.BoxGeometry(
-      1, 1, 1,
-      subdivisions.x, subdivisions.y, subdivisions.z,
-    );
+    mesh.geometry = geometry.create('box');
   };
 
   const updateAllSubdivisions = () => {
