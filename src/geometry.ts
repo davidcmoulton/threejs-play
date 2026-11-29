@@ -9,7 +9,7 @@ const createBoxGeometry = () => {
 };
 
 const createCapsuleGeometry = () => {
-  return new THREE.CapsuleGeometry();
+  return new THREE.CapsuleGeometry(1, 1, 4, 8, 1);
 };
 
 export type SupportedGeometry = 'box' | 'capsule';

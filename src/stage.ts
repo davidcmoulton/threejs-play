@@ -68,7 +68,7 @@ const mesh = new THREE.Mesh(boxGeometry, material);
 scene.add(mesh);
 
 const camera = new THREE.PerspectiveCamera(75, getAspect(sceneData.sizes), 0.1, 100);
-camera.position.set(0, 0, 2);
+camera.position.set(0, 0, 3);
 scene.add(camera);
 
 const dom = buildDom(sceneData.sizes);
