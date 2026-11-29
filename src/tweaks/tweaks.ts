@@ -121,10 +121,11 @@ export const buildTweaksGui = (container: HTMLElement, mesh: THREE.Mesh<THREE.Bu
 
   const capsuleFolder = tweaksGui.addFolder('Capsule geometry');
 
-  tweaksGui.add(tweaksData.spinFunctions, 'spinClockwise').name('Spin clockwise');
-  tweaksGui.add(tweaksData.spinFunctions, 'spinAnticlockwise').name('Spin anticlockwise');
-  tweaksGui.add(tweaksData.spinFunctions, 'spinForwards').name('Spin forwards');
-  tweaksGui.add(tweaksData.spinFunctions, 'spinBackwards').name('Spin backwards');
-  tweaksGui.add(tweaksData.spinFunctions, 'spinRight').name('Spin right');
-  tweaksGui.add(tweaksData.spinFunctions, 'spinLeft').name('Spin left');
+  tweaksGui.add(tweaksData.spinFunctions.spinClockwise, 'fn').name(tweaksData.spinFunctions.spinClockwise.label);
+  tweaksGui.add(tweaksData.spinFunctions.spinAnticlockwise, 'fn').name(tweaksData.spinFunctions.spinAnticlockwise.label);
+  tweaksGui.add(tweaksData.spinFunctions.spinForwards, 'fn').name(tweaksData.spinFunctions.spinForwards.label);
+  tweaksGui.add(tweaksData.spinFunctions.spinBackwards, 'fn').name(tweaksData.spinFunctions.spinBackwards.label);
+  tweaksGui.add(tweaksData.spinFunctions.spinRight, 'fn').name(tweaksData.spinFunctions.spinRight.label);
+  tweaksGui.add(tweaksData.spinFunctions.spinLeft, 'fn').name(tweaksData.spinFunctions.spinLeft.label);
+
 };

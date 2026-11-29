@@ -9,9 +9,12 @@ const spinOnce = (axis: 'x' | 'y' | 'z', direction: 'positive' | 'negative', mes
     gsap.to(mesh.rotation, { duration: 1, [axis]: mesh.rotation[axis] + spin });
   };
   
-type SpinFunction = () => void;
+type SpinFunction = {
+  fn: () => void,
+  label: string,
+};
 
-  export type SpinFunctions = {
+export type SpinFunctions = {
   spinClockwise: SpinFunction,
   spinAnticlockwise: SpinFunction,
   spinForwards: SpinFunction,
@@ -23,11 +26,29 @@ type SpinFunction = () => void;
 
 export const buildSpinFunctions = (mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial, THREE.Object3DEventMap>): SpinFunctions => {
   return {
-    spinClockwise: spinOnce('y', 'positive', mesh),
-    spinAnticlockwise: spinOnce('y', 'negative', mesh),
-    spinForwards: spinOnce('x', 'positive', mesh),
-    spinBackwards: spinOnce('x', 'negative', mesh),
-    spinRight: spinOnce('z', 'negative', mesh),
-    spinLeft: spinOnce('z', 'positive', mesh),
+    spinClockwise: {
+      fn: spinOnce('y', 'positive', mesh),
+      label: 'Spin clockwise',
+    },
+    spinAnticlockwise: {
+      fn: spinOnce('y', 'negative', mesh),
+      label: 'Spin anticlockwise',
+    },
+    spinForwards: {
+      fn: spinOnce('x', 'positive', mesh),
+      label: 'Spin forwards',
+    },
+    spinBackwards: {
+      fn: spinOnce('x', 'negative', mesh),
+      label: 'Spin backwards',
+    },
+    spinRight: {
+      fn: spinOnce('z', 'negative', mesh),
+      label: 'Spin right',
+    },
+    spinLeft: {
+      fn: spinOnce('z', 'positive', mesh),
+      label: 'Spin left',
+    },
   };
 };
