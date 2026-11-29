@@ -56,16 +56,19 @@ export const buildTweaksGui = (container: HTMLElement, mesh: THREE.Mesh<THREE.Bu
   const updateColor = () => { mesh.material.color.set(sceneData.colours.cube);};
   tweaksGui.addColor(sceneData.colours, 'cube').onChange(updateColor);
 
-  const hideIrreleventGeometryControllers = () => {
+  const collapseIrreleventGeometryControllers = () => {
     if (tweaksData.geometries.current === 'capsule') {
-      boxFolder.hide();
+      boxFolder.close();
+      capsuleFolder.open();
     } else {
-      boxFolder.show();
+      boxFolder.open();
+      capsuleFolder.open();
+
     }
   };
   const changeGeometry = () => {
     mesh.geometry = geometry.create(tweaksData.geometries.current);
-    hideIrreleventGeometryControllers();
+    collapseIrreleventGeometryControllers();
   };
 
   tweaksGui.add(mesh.material, 'wireframe');
@@ -132,6 +135,8 @@ export const buildTweaksGui = (container: HTMLElement, mesh: THREE.Mesh<THREE.Bu
           .step(1)
           .name('subdivisions (x,y,z)')
           .onFinishChange(updateAllSubdivisions);
+
+  const capsuleFolder = tweaksGui.addFolder('Capsule geometry');
 
   tweaksGui.add(tweaksData, 'spinClockwise').name('Spin clockwise');
   tweaksGui.add(tweaksData, 'spinAnticlockwise').name('Spin anticlockwise');
