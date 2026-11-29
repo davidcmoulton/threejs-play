@@ -1,8 +1,8 @@
 import GUI from "lil-gui";
 import * as THREE from "three";
-import { sceneData } from "./data";
+import { sceneData } from "../data";
 import gsap from "gsap";
-import * as geometry from './geometry';
+import * as geometry from '../geometry';
 
 export const buildTweaksGui = (container: HTMLElement, mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial, THREE.Object3DEventMap>) => {
   const spinOnce = (axis: 'x' | 'y' | 'z', direction: 'positive' | 'negative') => () => {

@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/Addons.js';
 import { sceneData } from './data';
 import { buildDom } from './dom';
-import { buildTweaksGui } from './tweaks';
+import { buildTweaksGui } from './tweaks/';
 import * as geometry from './geometry';
 
 export type Sizes = {
