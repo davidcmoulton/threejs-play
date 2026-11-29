@@ -1,43 +1,26 @@
 import GUI from "lil-gui";
 import * as THREE from "three";
 import { sceneData } from "../data";
-import gsap from "gsap";
 import * as geometry from '../geometry';
+import * as spin from './spin';
+
+export type TweaksData = {
+  geometries: {
+    supported: Array<geometry.SupportedGeometry>,
+    current: geometry.SupportedGeometry,
+  },
+  spinFunctions: spin.SpinFunctions,
+  subdivisions: number,
+};
 
 export const buildTweaksGui = (container: HTMLElement, mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial, THREE.Object3DEventMap>) => {
-  const spinOnce = (axis: 'x' | 'y' | 'z', direction: 'positive' | 'negative') => () => {
-    let spin = Math.PI * 2;;
-    if (direction === 'negative') {
-      spin = Math.PI * -2;
-    }
-    gsap.to(mesh.rotation, { duration: 1, [axis]: mesh.rotation[axis] + spin });
-  };
-
-  type TweaksData = {
-    geometries: {
-      supported: Array<geometry.SupportedGeometry>,
-      current: geometry.SupportedGeometry,
-    },
-    spinClockwise: () => void,
-    spinAnticlockwise: () => void,
-    spinForwards: () => void,
-    spinBackwards: () => void,
-    spinRight: () => void,
-    spinLeft: () => void,
-    subdivisions: number,
-  };
 
   const tweaksData: TweaksData =  {
     geometries: {
       supported: ['box', 'capsule'],
       current: 'box'
     },
-    spinClockwise: spinOnce('y', 'positive'),
-    spinAnticlockwise: spinOnce('y', 'negative'),
-    spinForwards: spinOnce('x', 'positive'),
-    spinBackwards: spinOnce('x', 'negative'),
-    spinRight: spinOnce('z', 'negative'),
-    spinLeft: spinOnce('z', 'positive'),
+    spinFunctions: spin.buildSpinFunctions(mesh),
     subdivisions: sceneData.subdivisions.x
   };
   
@@ -138,10 +121,10 @@ export const buildTweaksGui = (container: HTMLElement, mesh: THREE.Mesh<THREE.Bu
 
   const capsuleFolder = tweaksGui.addFolder('Capsule geometry');
 
-  tweaksGui.add(tweaksData, 'spinClockwise').name('Spin clockwise');
-  tweaksGui.add(tweaksData, 'spinAnticlockwise').name('Spin anticlockwise');
-  tweaksGui.add(tweaksData, 'spinForwards').name('Spin forwards');
-  tweaksGui.add(tweaksData, 'spinBackwards').name('Spin backwards');
-  tweaksGui.add(tweaksData, 'spinRight').name('Spin right');
-  tweaksGui.add(tweaksData, 'spinLeft').name('Spin left');
+  tweaksGui.add(tweaksData.spinFunctions, 'spinClockwise').name('Spin clockwise');
+  tweaksGui.add(tweaksData.spinFunctions, 'spinAnticlockwise').name('Spin anticlockwise');
+  tweaksGui.add(tweaksData.spinFunctions, 'spinForwards').name('Spin forwards');
+  tweaksGui.add(tweaksData.spinFunctions, 'spinBackwards').name('Spin backwards');
+  tweaksGui.add(tweaksData.spinFunctions, 'spinRight').name('Spin right');
+  tweaksGui.add(tweaksData.spinFunctions, 'spinLeft').name('Spin left');
 };
