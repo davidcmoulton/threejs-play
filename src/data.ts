@@ -52,6 +52,11 @@ type Dodecahedron = {
   detail: number,
 };
 
+type Icosahedron = {
+  radius: number,
+  detail: number,
+};
+
 export type SceneData = {
   sizes: Sizes,
   colours: {
@@ -64,6 +69,7 @@ export type SceneData = {
     cone: Cone,
     cylinder: Cylinder,
     dodecahedron: Dodecahedron,
+    icosahedron: Icosahedron,
   },
 };
 
@@ -119,6 +125,10 @@ export const sceneData: SceneData = {
       thetaLength: Math.PI*2,
     },
     dodecahedron: {
+      radius: 1,
+      detail: 0,
+    },
+    icosahedron: {
       radius: 1,
       detail: 0,
     },
