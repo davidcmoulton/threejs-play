@@ -62,6 +62,13 @@ type Octahedron = {
   detail: number,
 };
 
+type Plane = {
+  width: number,
+  height: number,
+  widthSegments: number,
+  heightSegments: number,
+};
+
 export type SceneData = {
   sizes: Sizes,
   colours: {
@@ -75,7 +82,8 @@ export type SceneData = {
     cylinder: Cylinder,
     dodecahedron: Dodecahedron,
     icosahedron: Icosahedron,
-    octahedron: Octahedron
+    octahedron: Octahedron,
+    plane: Plane,
   },
 };
 
@@ -141,6 +149,12 @@ export const sceneData: SceneData = {
     octahedron: {
       radius: 1,
       detail: 0,
+    },
+    plane: {
+      height: 1,
+      width: 1,
+      heightSegments: 1,
+      widthSegments: 1,
     },
   },
 }

@@ -77,7 +77,16 @@ const createOctahedronGeometry = () => {
   );
 };
 
-export type SupportedGeometry = 'box' | 'capsule' | 'circle' | 'cone' | 'cylinder' | 'dodecahedron' | 'icosahedron' | 'octahedron';
+const createPlaneGeometry = () => {
+  return new THREE.PlaneGeometry(
+    sceneData.geometry.plane.width,
+    sceneData.geometry.plane.height,
+    sceneData.geometry.plane.widthSegments,
+    sceneData.geometry.plane.heightSegments,
+  );
+};
+
+export type SupportedGeometry = 'box' | 'capsule' | 'circle' | 'cone' | 'cylinder' | 'dodecahedron' | 'icosahedron' | 'octahedron' | 'plane';
 
 export const create = (geometry: SupportedGeometry): THREE.BufferGeometry => {
   switch(geometry) {
@@ -95,6 +104,8 @@ export const create = (geometry: SupportedGeometry): THREE.BufferGeometry => {
       return createIcosahedronGeometry();
     case 'octahedron':
       return createOctahedronGeometry();
+    case 'plane':
+      return createPlaneGeometry();
     case 'box':
       return createBoxGeometry();
 };
