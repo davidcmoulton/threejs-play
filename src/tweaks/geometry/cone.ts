@@ -49,13 +49,13 @@ export const build = (
         .name('Open ended')
         .onFinishChange(update(mesh));
 
-  folder.add(sceneData.geometry.circle, 'thetaStart')
+  folder.add(sceneData.geometry.cone, 'thetaStart')
         .min(0)
         .max(Math.PI*2)
         .name('Theta start')
         .onFinishChange(update(mesh));
 
-  folder.add(sceneData.geometry.circle, 'thetaLength')
+  folder.add(sceneData.geometry.cone, 'thetaLength')
         .min(0)
         .max(Math.PI*2)
         .setValue(Math.PI*2)
