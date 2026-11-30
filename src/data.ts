@@ -47,6 +47,11 @@ type Cylinder = {
   thetaLength: number,
 };
 
+type Dodecahedron = {
+  radius: number,
+  detail: number,
+};
+
 export type SceneData = {
   sizes: Sizes,
   colours: {
@@ -58,6 +63,7 @@ export type SceneData = {
     circle: Circle,
     cone: Cone,
     cylinder: Cylinder,
+    dodecahedron: Dodecahedron,
   },
 };
 
@@ -111,6 +117,10 @@ export const sceneData: SceneData = {
       openEnded: false,
       thetaStart: 0,
       thetaLength: Math.PI*2,
-    }
+    },
+    dodecahedron: {
+      radius: 1,
+      detail: 0,
+    },
   },
 }

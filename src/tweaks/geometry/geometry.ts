@@ -6,6 +6,7 @@ import * as capsuleGui from './capsule';
 import * as circleGui from './circle';
 import * as coneGui from './cone';
 import * as cyclinderGui from './cylinder';
+import * as dodecahedronGui from './dodecahedron';
 import * as folders from './folders';
 
 type Data = {
@@ -17,7 +18,7 @@ type Data = {
 
 const data: Data = {
   geometries: {
-    supported: ['box', 'capsule', 'circle', 'cone', 'cylinder'],
+    supported: ['box', 'capsule', 'circle', 'cone', 'cylinder', 'dodecahedron'],
     current: 'box',
   },
 };
@@ -41,6 +42,7 @@ export const build = (mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMate
   circleGui.build(mesh, geometriesFolder);
   coneGui.build(mesh, geometriesFolder);
   cyclinderGui.build(mesh, geometriesFolder);
+  dodecahedronGui.build(mesh, geometriesFolder);
 
   folders.onlyExpandForCurrentGeometry(data.geometries.current, geometriesFolder);
 };

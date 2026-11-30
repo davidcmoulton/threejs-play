@@ -56,7 +56,14 @@ const createCylinderGeometry = () => {
   );
 };
 
-export type SupportedGeometry = 'box' | 'capsule' | 'circle' | 'cone' | 'cylinder';
+const createDodecahedronGeometry = () => {
+  return new THREE.DodecahedronGeometry(
+    sceneData.geometry.dodecahedron.radius,
+    sceneData.geometry.dodecahedron.detail,
+  );
+};
+
+export type SupportedGeometry = 'box' | 'capsule' | 'circle' | 'cone' | 'cylinder' | 'dodecahedron';
 
 export const create = (geometry: SupportedGeometry): THREE.BufferGeometry => {
   switch(geometry) {
@@ -68,6 +75,8 @@ export const create = (geometry: SupportedGeometry): THREE.BufferGeometry => {
       return createConeGeometry();
     case 'cylinder':
       return createCylinderGeometry();
+    case 'dodecahedron':
+      return createDodecahedronGeometry();
     case 'box':
       return createBoxGeometry();
 };
