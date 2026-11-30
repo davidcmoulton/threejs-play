@@ -3,6 +3,7 @@ import GUI from "lil-gui";
 import * as geometry from '../../geometry';
 import * as boxGui  from './box'; 
 import * as capsuleGui from './capsule';
+import * as folders from './folders';
 
 type Data = {
   geometries: {
@@ -18,39 +19,22 @@ const data: Data = {
   },
 };
 
-// const collapseIrreleventGeometryControllers = (
-//   boxFolder: GUI,
-//   capsuleFolder: GUI,
-// ) => {
-//   if (data.geometries.current === 'capsule') {
-//     boxFolder.close();
-//     capsuleFolder.open();
-//   } else {
-//     boxFolder.open();
-//     capsuleFolder.open();
-//   }
-// };
-
  const changeGeometry = (
   mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial, THREE.Object3DEventMap>,
-
+  geometriesFolder: GUI,
 ) => () => {
     mesh.geometry = geometry.create(data.geometries.current);
-    // collapseIrreleventGeometryControllers(boxFolder, capsuleFolder);
+    folders.onlyExpandForCurrentGeometry(data.geometries.current, geometriesFolder);
   };
 
-export const build = (
-  mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial, THREE.Object3DEventMap>,
-  tweaksGui: GUI,
-) => {
+export const build = (mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial, THREE.Object3DEventMap>, tweaksGui: GUI) => {
+  const geometriesFolder = tweaksGui.addFolder('GEOMETRIES');
+  geometriesFolder.add(data.geometries, 'current', data.geometries.supported)
+                  .name('Current geometry')
+                  .onChange(changeGeometry(mesh, geometriesFolder));
 
-  boxGui.build(mesh, tweaksGui);
-  capsuleGui.build(mesh, tweaksGui);
+  boxGui.build(mesh, geometriesFolder);
+  capsuleGui.build(mesh, geometriesFolder);
 
-  tweaksGui.add(data.geometries, 'current', data.geometries.supported)
-           .name('Current geometry')
-           .onChange(changeGeometry(mesh));
-
-
-
+  folders.onlyExpandForCurrentGeometry(data.geometries.current, geometriesFolder);
 }; 

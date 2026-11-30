@@ -27,31 +27,34 @@ const updateAllBoxSubdivisions = (
 
 export const build = (
   mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial, THREE.Object3DEventMap>,
-  tweaksGui: GUI
+  parentFolder: GUI,
 ) => {
-  const boxFolder = tweaksGui.addFolder('Box geometry');
-  boxFolder.add(sceneData.geometry.box.subdivisions, 'x')
+  const folder = parentFolder.addFolder('Box geometry');
+
+  folder.close();
+
+  folder.add(sceneData.geometry.box.subdivisions, 'x')
            .min(1)
            .max(20)
            .step(1)
            .name('subdivisions X')
            .onFinishChange(updateBoxSubdivisions(mesh));
 
-  boxFolder.add(sceneData.geometry.box.subdivisions, 'y')
+  folder.add(sceneData.geometry.box.subdivisions, 'y')
            .min(1)
            .max(20)
            .step(1)
            .name('subdivisions Y')
            .onFinishChange(updateBoxSubdivisions(mesh));
 
-  boxFolder.add(sceneData.geometry.box.subdivisions, 'z')
+  folder.add(sceneData.geometry.box.subdivisions, 'z')
            .min(1)
            .max(20)
            .step(1)
            .name('subdivisions Z')
            .onFinishChange(updateBoxSubdivisions(mesh));
 
-  boxFolder.add(data, 'subdivisions')
+  folder.add(data, 'subdivisions')
            .min(1)
            .max(20)
            .step(1)
