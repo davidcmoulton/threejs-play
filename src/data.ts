@@ -57,6 +57,11 @@ type Icosahedron = {
   detail: number,
 };
 
+type Octahedron = {
+  radius: number,
+  detail: number,
+};
+
 export type SceneData = {
   sizes: Sizes,
   colours: {
@@ -70,6 +75,7 @@ export type SceneData = {
     cylinder: Cylinder,
     dodecahedron: Dodecahedron,
     icosahedron: Icosahedron,
+    octahedron: Octahedron
   },
 };
 
@@ -129,6 +135,10 @@ export const sceneData: SceneData = {
       detail: 0,
     },
     icosahedron: {
+      radius: 1,
+      detail: 0,
+    },
+    octahedron: {
       radius: 1,
       detail: 0,
     },
