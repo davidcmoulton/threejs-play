@@ -19,6 +19,13 @@ type Capsule = {
   heightSegments: number,
 };
 
+type Circle = {
+  radius: number,
+  segments: number,
+  thetaStart: number,
+  thetaLength: number,
+};
+
 export type SceneData = {
   sizes: Sizes,
   colours: {
@@ -27,6 +34,7 @@ export type SceneData = {
   geometry: {
     box: Box,
     capsule: Capsule,
+    circle: Circle,
   },
 };
 
@@ -55,6 +63,12 @@ export const sceneData: SceneData = {
       capSegments: 4,
       radialSegments: 8,
       heightSegments: 1,
-    }
+    },
+    circle: {
+      radius: 1,
+      segments: 32,
+      thetaStart: 0,
+      thetaLength: Math.PI*2,
+    },
   },
 }

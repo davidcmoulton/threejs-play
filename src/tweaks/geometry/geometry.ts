@@ -1,8 +1,9 @@
 import * as THREE from "three";
 import GUI from "lil-gui";
 import * as geometry from '../../geometry';
-import * as boxGui  from './box'; 
+import * as boxGui  from './box';
 import * as capsuleGui from './capsule';
+import * as circleGui from './circle';
 import * as folders from './folders';
 
 type Data = {
@@ -14,7 +15,7 @@ type Data = {
 
 const data: Data = {
   geometries: {
-    supported: ['box', 'capsule'],
+    supported: ['box', 'capsule', 'circle'],
     current: 'box',
   },
 };
@@ -35,6 +36,7 @@ export const build = (mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMate
 
   boxGui.build(mesh, geometriesFolder);
   capsuleGui.build(mesh, geometriesFolder);
+  circleGui.build(mesh, geometriesFolder);
 
   folders.onlyExpandForCurrentGeometry(data.geometries.current, geometriesFolder);
-}; 
+};
