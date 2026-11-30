@@ -36,6 +36,17 @@ type Cone = {
   thetaLength: number,
 };
 
+type Cylinder = {
+  radiusTop: number,
+  radiusBottom: number,
+  height: number,
+  radialSegments: number,
+  heightSegments: number,
+  openEnded: boolean,
+  thetaStart: number,
+  thetaLength: number,
+};
+
 export type SceneData = {
   sizes: Sizes,
   colours: {
@@ -46,6 +57,7 @@ export type SceneData = {
     capsule: Capsule,
     circle: Circle,
     cone: Cone,
+    cylinder: Cylinder,
   },
 };
 
@@ -90,5 +102,15 @@ export const sceneData: SceneData = {
       thetaStart: 0,
       thetaLength: Math.PI*2,
     },
+    cylinder: {
+      radiusTop: 1,
+      radiusBottom: 1,
+      height: 1,
+      radialSegments: 32,
+      heightSegments: 1,
+      openEnded: false,
+      thetaStart: 0,
+      thetaLength: Math.PI*2,
+    }
   },
 }
