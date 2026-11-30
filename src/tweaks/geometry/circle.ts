@@ -12,14 +12,35 @@ export const build = (
   mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial, THREE.Object3DEventMap>,
   parentFolder: GUI,
 ) => {
-  const folder = parentFolder.addFolder('Box geometry');
+  const folder = parentFolder.addFolder('Circle geometry');
 
   folder.close();
 
-folder.add(sceneData.geometry.capsule, 'radius')
-      .min(1)
-      .max(20)
-      .step(1)
-      .name('Radius')
-      .onFinishChange(updateCircle(mesh));
+  folder.add(sceneData.geometry.circle, 'radius')
+        .min(0.1)
+        .max(10)
+        .step(0.01)
+        .setValue(0.5)
+        .name('Radius')
+        .onFinishChange(updateCircle(mesh));
+
+  folder.add(sceneData.geometry.circle, 'segments')
+        .min(3)
+        .max(500)
+        .step(1)
+        .name('Segments')
+        .onFinishChange(updateCircle(mesh));
+
+  folder.add(sceneData.geometry.circle, 'thetaStart')
+        .min(0)
+        .max(Math.PI*2)
+        .name('Theta start')
+        .onFinishChange(updateCircle(mesh));
+
+  folder.add(sceneData.geometry.circle, 'thetaLength')
+        .min(0)
+        .max(Math.PI*2)
+        .setValue(Math.PI*2)
+        .name('Theta length')
+        .onFinishChange(updateCircle(mesh));
 };
