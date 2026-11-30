@@ -69,6 +69,15 @@ type Plane = {
   heightSegments: number,
 };
 
+type Ring = {
+  innerRadius: number,
+  outerRadius: number,
+  thetaSegments: number,
+  phiSegments: number,
+  thetaStart: number,
+  thetaLength: number,
+};
+
 export type SceneData = {
   sizes: Sizes,
   colours: {
@@ -84,6 +93,7 @@ export type SceneData = {
     icosahedron: Icosahedron,
     octahedron: Octahedron,
     plane: Plane,
+    ring: Ring,
   },
 };
 
@@ -155,6 +165,14 @@ export const sceneData: SceneData = {
       width: 1,
       heightSegments: 1,
       widthSegments: 1,
+    },
+    ring: {
+      innerRadius: 0.5,
+      outerRadius: 1,
+      thetaSegments: 32,
+      phiSegments: 1,
+      thetaStart: 0,
+      thetaLength: Math.PI*2,
     },
   },
 }

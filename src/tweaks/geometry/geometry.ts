@@ -10,6 +10,7 @@ import * as dodecahedronGui from './dodecahedron';
 import * as icosahedronGui from './icosahedron';
 import * as octahedronGui from './octahedron';
 import * as planeGui from './plane';
+import * as ringGui from './ring.ts';
 import * as folders from './folders';
 
 type Data = {
@@ -21,7 +22,8 @@ type Data = {
 
 const data: Data = {
   geometries: {
-    supported: ['box', 'capsule', 'circle', 'cone', 'cylinder', 'dodecahedron', 'icosahedron', 'octahedron', 'plane'],
+    supported: ['box', 'capsule', 'circle', 'cone', 'cylinder', 'dodecahedron', 'icosahedron', 'octahedron', 'plane', 'ring'],
+// TODO: create the correct geometry on page load when starting current isn't 'box'
     current: 'box',
   },
 };
@@ -49,6 +51,7 @@ export const build = (mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMate
   icosahedronGui.build(mesh, geometriesFolder);
   octahedronGui.build(mesh, geometriesFolder);
   planeGui.build(mesh, geometriesFolder);
+  ringGui.build(mesh, geometriesFolder);
 
   folders.onlyExpandForCurrentGeometry(data.geometries.current, geometriesFolder);
 };

@@ -86,7 +86,18 @@ const createPlaneGeometry = () => {
   );
 };
 
-export type SupportedGeometry = 'box' | 'capsule' | 'circle' | 'cone' | 'cylinder' | 'dodecahedron' | 'icosahedron' | 'octahedron' | 'plane';
+const createRingGeometry = () => {
+  return new THREE.RingGeometry(
+    sceneData.geometry.ring.innerRadius,
+    sceneData.geometry.ring.outerRadius,
+    sceneData.geometry.ring.thetaSegments,
+    sceneData.geometry.ring.phiSegments,
+    sceneData.geometry.ring.thetaStart,
+    sceneData.geometry.ring.thetaLength,
+  );
+};
+
+export type SupportedGeometry = 'box' | 'capsule' | 'circle' | 'cone' | 'cylinder' | 'dodecahedron' | 'icosahedron' | 'octahedron' | 'plane' | 'ring';
 
 export const create = (geometry: SupportedGeometry): THREE.BufferGeometry => {
   switch(geometry) {
@@ -106,7 +117,9 @@ export const create = (geometry: SupportedGeometry): THREE.BufferGeometry => {
       return createOctahedronGeometry();
     case 'plane':
       return createPlaneGeometry();
+    case 'ring':
+      return createRingGeometry();
     case 'box':
       return createBoxGeometry();
-};
+  }
 };
