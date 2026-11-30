@@ -2,6 +2,7 @@ import * as THREE from "three";
 import GUI from "lil-gui";
 import * as geometry from '../../geometry';
 import * as boxGui  from './box'; 
+import * as capsuleGui from './capsule';
 
 type Data = {
   geometries: {
@@ -44,8 +45,7 @@ export const build = (
 ) => {
 
   boxGui.build(mesh, tweaksGui);
-
-  // const capsuleFolder = tweaksGui.addFolder('Capsule geometry');
+  capsuleGui.build(mesh, tweaksGui);
 
   tweaksGui.add(data.geometries, 'current', data.geometries.supported)
            .name('Current geometry')
