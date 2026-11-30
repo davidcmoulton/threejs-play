@@ -18,7 +18,7 @@ export const buildTweaksGui = (container: HTMLElement, mesh: THREE.Mesh<THREE.Bu
   window.addEventListener('keydown', toggleTweaksGuiVisibilityOnHPress);
 
   const updateColor = () => { mesh.material.color.set(sceneData.colours.cube);};
-  tweaksGui.addColor(sceneData.colours, 'cube').onChange(updateColor);
+  tweaksGui.addColor(sceneData.colours, 'cube').onChange(updateColor).name('Colour');
 
   tweaksGui.add(mesh.material, 'wireframe');
 
