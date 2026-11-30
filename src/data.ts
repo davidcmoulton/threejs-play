@@ -26,6 +26,16 @@ type Circle = {
   thetaLength: number,
 };
 
+type Cone = {
+  radius: number,
+  height: number,
+  radialSegments: number,
+  heightSegments: number,
+  openEnded: boolean,
+  thetaStart: number,
+  thetaLength: number,
+};
+
 export type SceneData = {
   sizes: Sizes,
   colours: {
@@ -35,6 +45,7 @@ export type SceneData = {
     box: Box,
     capsule: Capsule,
     circle: Circle,
+    cone: Cone,
   },
 };
 
@@ -67,6 +78,15 @@ export const sceneData: SceneData = {
     circle: {
       radius: 1,
       segments: 32,
+      thetaStart: 0,
+      thetaLength: Math.PI*2,
+    },
+    cone: {
+      radius: 1,
+      height: 1,
+      radialSegments: 32,
+      heightSegments: 1,
+      openEnded: false,
       thetaStart: 0,
       thetaLength: Math.PI*2,
     },

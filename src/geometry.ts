@@ -31,7 +31,19 @@ const createCircleGeometry = () => {
   );
 };
 
-export type SupportedGeometry = 'box' | 'capsule' | 'circle';
+const createConeGeometry = () => {
+  return new THREE.ConeGeometry(
+    sceneData.geometry.cone.radius,
+    sceneData.geometry.cone.height,
+    sceneData.geometry.cone.radialSegments,
+    sceneData.geometry.cone.heightSegments,
+    sceneData.geometry.cone.openEnded,
+    sceneData.geometry.cone.thetaStart,
+    sceneData.geometry.cone.thetaLength,
+  );
+};
+
+export type SupportedGeometry = 'box' | 'capsule' | 'circle' | 'cone';
 
 export const create = (geometry: SupportedGeometry): THREE.BufferGeometry => {
   switch(geometry) {
@@ -39,6 +51,8 @@ export const create = (geometry: SupportedGeometry): THREE.BufferGeometry => {
       return createCapsuleGeometry();
     case 'circle':
       return createCircleGeometry();
+    case 'cone':
+      return createConeGeometry();
     case 'box':
       return createBoxGeometry();
 };
