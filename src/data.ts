@@ -1,4 +1,7 @@
-import { type Sizes } from './stage';
+export type Sizes = {
+  width: number;
+  height: number;
+};
 
 type Box = {
   width: number;
