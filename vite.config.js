@@ -15,7 +15,7 @@ export default {
     outDir: '../dist', // Output in the dist/ folder
     emptyOutDir: true, // Empty the folder first
     sourcemap: true, // Add sourcemap
-    chunkSizeWarningLimit: 700
+    chunkSizeWarningLimit: 700,
   },
   plugins: [
     // Minimalist plugin to reload the page on file change in ./static/

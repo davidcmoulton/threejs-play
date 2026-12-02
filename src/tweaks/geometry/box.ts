@@ -17,14 +17,13 @@ const updateBoxSubdivisions =
     mesh.geometry = geometry.create('box');
   };
 
-const updateAllBoxSubdivisions = (
-  mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>,
-) => () => {
-  sceneData.geometry.box.subdivisions.x = data.subdivisions;
-  sceneData.geometry.box.subdivisions.y = data.subdivisions;
-  sceneData.geometry.box.subdivisions.z = data.subdivisions;
-  updateBoxSubdivisions(mesh)();
-};
+const updateAllBoxSubdivisions =
+  (mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>) => () => {
+    sceneData.geometry.box.subdivisions.x = data.subdivisions;
+    sceneData.geometry.box.subdivisions.y = data.subdivisions;
+    sceneData.geometry.box.subdivisions.z = data.subdivisions;
+    updateBoxSubdivisions(mesh)();
+  };
 
 export const build = (
   mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>,
