@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import GUI from "lil-gui";
+import { GUI } from "lil-gui";
 import { sceneData } from "../../data";
 import * as geometry from '../../geometry';
 
@@ -11,13 +11,13 @@ const data: Data = {
   subdivisions: sceneData.geometry.box.subdivisions.x
 };
 
-const updateBoxSubdivisions = (mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial, THREE.Object3DEventMap>) => () => {
+const updateBoxSubdivisions = (mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>) => () => {
   mesh.geometry.dispose();
   mesh.geometry = geometry.create('box');
 };
 
 const updateAllBoxSubdivisions = (
-  mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial, THREE.Object3DEventMap>,
+  mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>,
 ) => {
   sceneData.geometry.box.subdivisions.x = data.subdivisions;
   sceneData.geometry.box.subdivisions.y = data.subdivisions;
@@ -26,7 +26,7 @@ const updateAllBoxSubdivisions = (
 };
 
 export const build = (
-  mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial, THREE.Object3DEventMap>,
+  mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>,
   parentFolder: GUI,
 ) => {
   const folder = parentFolder.addFolder('Box geometry');

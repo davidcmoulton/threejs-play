@@ -13,6 +13,14 @@ build: node_modules
 preview: node_modules
 	pnpm run preview
 
+.PHONY: lint
+lint: node_modules
+	pnpm run lint
+
+.PHONY: lint-fix
+lint-fix: node_modules
+	pnpm run lint:fix
+
 .PHONY: clean
 clean:
 	rm -rf dist/*

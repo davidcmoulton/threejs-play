@@ -1,15 +1,15 @@
 import * as THREE from "three";
-import gsap from "gsap";
-import GUI from "lil-gui";
+import { gsap } from "gsap";
+import { GUI } from "lil-gui";
 
-const spinOnce = (axis: 'x' | 'y' | 'z', direction: 'positive' | 'negative', mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial, THREE.Object3DEventMap>) => () => {
+const spinOnce = (axis: 'x' | 'y' | 'z', direction: 'positive' | 'negative', mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>) => () => {
     let spin = Math.PI * 2;;
     if (direction === 'negative') {
       spin = Math.PI * -2;
     }
     gsap.to(mesh.rotation, { duration: 1, [axis]: mesh.rotation[axis] + spin });
   };
-  
+
 type SpinFunction = {
   fn: () => void,
   name: string,
@@ -25,10 +25,10 @@ type SpinFunctions = {
 };
 
 export const build = (
-  mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial, THREE.Object3DEventMap>,
+  mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>,
   tweaksGui: GUI,
 ): void => {
-  const spinFunctions = {
+  const spinFunctions: SpinFunctions = {
     spinClockwise: {
       fn: spinOnce('y', 'positive', mesh),
       name: 'Spin clockwise',
@@ -55,8 +55,7 @@ export const build = (
     },
   };
 
-  Object.keys(spinFunctions).forEach((k) => {
-    const spinFunction = spinFunctions[k as keyof SpinFunctions]
+  Object.values(spinFunctions).forEach((spinFunction) => {
     tweaksGui.add(spinFunction, 'fn').name(spinFunction.name);
   });
 

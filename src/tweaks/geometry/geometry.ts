@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import GUI from "lil-gui";
+import { GUI } from "lil-gui";
 import * as geometry from '../../geometry';
 import * as boxGui  from './box';
 import * as capsuleGui from './capsule';
@@ -23,14 +23,14 @@ const data: Data = {
 };
 
  const changeGeometry = (
-  mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial, THREE.Object3DEventMap>,
+  mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>,
   geometriesFolder: GUI,
 ) => () => {
     mesh.geometry = geometry.create(data.geometries.current);
     folders.onlyExpandForCurrentGeometry(data.geometries.current, geometriesFolder);
   };
 
-export const build = (mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial, THREE.Object3DEventMap>, tweaksGui: GUI) => {
+export const build = (mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>, tweaksGui: GUI) => {
   const geometriesFolder = tweaksGui.addFolder('GEOMETRIES');
   geometriesFolder.add(data.geometries, 'current', data.geometries.supported)
                   .name('Current geometry')

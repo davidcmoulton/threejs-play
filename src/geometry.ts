@@ -58,6 +58,7 @@ const createCylinderGeometry = () => {
 
 export type SupportedGeometry = 'box' | 'capsule' | 'circle' | 'cone' | 'cylinder';
 
+// oxlint-disable-next-line typescript/consistent-return
 export const create = (geometry: SupportedGeometry): THREE.BufferGeometry => {
   switch(geometry) {
     case 'capsule':

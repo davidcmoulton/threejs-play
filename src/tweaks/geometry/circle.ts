@@ -1,15 +1,15 @@
 import * as THREE from "three";
-import GUI from "lil-gui";
+import { GUI } from "lil-gui";
 import { sceneData } from "../../data";
 import * as geometry from '../../geometry';
 
-const update = (mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial, THREE.Object3DEventMap>) => () => {
+const update = (mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>) => () => {
   mesh.geometry.dispose();
   mesh.geometry = geometry.create('circle');
 };
 
 export const build = (
-  mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial, THREE.Object3DEventMap>,
+  mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>,
   parentFolder: GUI,
 ) => {
   const folder = parentFolder.addFolder('Circle geometry');

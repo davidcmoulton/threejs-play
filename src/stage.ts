@@ -54,9 +54,9 @@ const animate = (renderEssentials: RenderEssentials, controls: OrbitControls<THR
 
 const toggleFullScreenFor = (element: HTMLElement) => () => {
   if (!document.fullscreenElement) {
-    element.requestFullscreen();
+    element.requestFullscreen().catch(console.error);
   } else {
-    document.exitFullscreen();
+    document.exitFullscreen().catch(console.error);
   }
 }
 
