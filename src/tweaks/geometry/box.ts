@@ -38,6 +38,7 @@ export const build = (
     .min(1)
     .max(20)
     .step(1)
+    .listen()
     .name('subdivisions X')
     .onFinishChange(updateBoxSubdivisions(mesh));
 
@@ -46,6 +47,7 @@ export const build = (
     .min(1)
     .max(20)
     .step(1)
+    .listen()
     .name('subdivisions Y')
     .onFinishChange(updateBoxSubdivisions(mesh));
 
@@ -54,6 +56,7 @@ export const build = (
     .min(1)
     .max(20)
     .step(1)
+    .listen()
     .name('subdivisions Z')
     .onFinishChange(updateBoxSubdivisions(mesh));
 
