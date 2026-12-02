@@ -1,70 +1,70 @@
-import { type Sizes } from "./stage"
+import { type Sizes } from './stage';
 
 type Box = {
-  width: number,
-  height: number,
-  depth: number,
+  width: number;
+  height: number;
+  depth: number;
   subdivisions: {
-    x: number,
-    y: number,
-    z: number,
-  },
+    x: number;
+    y: number;
+    z: number;
+  };
 };
 
 type Capsule = {
-  radius: number,
-  height: number,
-  capSegments: number,
-  radialSegments: number,
-  heightSegments: number,
+  radius: number;
+  height: number;
+  capSegments: number;
+  radialSegments: number;
+  heightSegments: number;
 };
 
 type Circle = {
-  radius: number,
-  segments: number,
-  thetaStart: number,
-  thetaLength: number,
+  radius: number;
+  segments: number;
+  thetaStart: number;
+  thetaLength: number;
 };
 
 type Cone = {
-  radius: number,
-  height: number,
-  radialSegments: number,
-  heightSegments: number,
-  openEnded: boolean,
-  thetaStart: number,
-  thetaLength: number,
+  radius: number;
+  height: number;
+  radialSegments: number;
+  heightSegments: number;
+  openEnded: boolean;
+  thetaStart: number;
+  thetaLength: number;
 };
 
 type Cylinder = {
-  radiusTop: number,
-  radiusBottom: number,
-  height: number,
-  radialSegments: number,
-  heightSegments: number,
-  openEnded: boolean,
-  thetaStart: number,
-  thetaLength: number,
+  radiusTop: number;
+  radiusBottom: number;
+  height: number;
+  radialSegments: number;
+  heightSegments: number;
+  openEnded: boolean;
+  thetaStart: number;
+  thetaLength: number;
 };
 
 export type SceneData = {
-  sizes: Sizes,
+  sizes: Sizes;
   colours: {
-    cube: string,
-  },
+    cube: string;
+  };
   geometry: {
-    box: Box,
-    capsule: Capsule,
-    circle: Circle,
-    cone: Cone,
-    cylinder: Cylinder,
-  },
+    box: Box;
+    capsule: Capsule;
+    circle: Circle;
+    cone: Cone;
+    cylinder: Cylinder;
+  };
 };
 
 export const sceneData: SceneData = {
   sizes: {
     width: window.innerWidth,
-    height: window.innerHeight
+    height: window.innerHeight,
   },
   colours: {
     cube: '#54ff44',
@@ -91,7 +91,7 @@ export const sceneData: SceneData = {
       radius: 1,
       segments: 32,
       thetaStart: 0,
-      thetaLength: Math.PI*2,
+      thetaLength: Math.PI * 2,
     },
     cone: {
       radius: 1,
@@ -100,7 +100,7 @@ export const sceneData: SceneData = {
       heightSegments: 1,
       openEnded: false,
       thetaStart: 0,
-      thetaLength: Math.PI*2,
+      thetaLength: Math.PI * 2,
     },
     cylinder: {
       radiusTop: 1,
@@ -110,7 +110,7 @@ export const sceneData: SceneData = {
       heightSegments: 1,
       openEnded: false,
       thetaStart: 0,
-      thetaLength: Math.PI*2,
-    }
+      thetaLength: Math.PI * 2,
+    },
   },
-}
+};

@@ -6,19 +6,19 @@ import { buildTweaksGui } from './tweaks/';
 import * as geometry from './geometry';
 
 export type Sizes = {
-  width: number,
-  height: number,
+  width: number;
+  height: number;
 };
 
 type RenderEssentials = {
-  renderer: THREE.WebGLRenderer,
-  scene: THREE.Scene,
-  camera: THREE.PerspectiveCamera,
+  renderer: THREE.WebGLRenderer;
+  scene: THREE.Scene;
+  camera: THREE.PerspectiveCamera;
 };
 
 const renderToSize = (renderEssentials: RenderEssentials, sizes: Sizes) => {
   const { renderer, scene, camera } = renderEssentials;
-  const { width, height } = sizes; 
+  const { width, height } = sizes;
   renderer.setSize(width, height);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.render(scene, camera);
@@ -37,15 +37,18 @@ const fitToViewport = (renderEssentials: RenderEssentials, sizes: Sizes) => () =
   renderToSize(renderEssentials, sizes);
 };
 
-const animate = (renderEssentials: RenderEssentials, controls: OrbitControls<THREE.PerspectiveCamera>) => {
+const animate = (
+  renderEssentials: RenderEssentials,
+  controls: OrbitControls<THREE.PerspectiveCamera>,
+) => {
   const timer = new THREE.Timer();
 
   const tick = () => {
     timer.update();
-    
+
     const { renderer, scene, camera } = renderEssentials;
     controls.update();
-    renderer.render(scene, camera)
+    renderer.render(scene, camera);
     window.requestAnimationFrame(tick);
   };
 
@@ -58,7 +61,7 @@ const toggleFullScreenFor = (element: HTMLElement) => () => {
   } else {
     document.exitFullscreen().catch(console.error);
   }
-}
+};
 
 const scene = new THREE.Scene();
 

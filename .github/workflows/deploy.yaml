@@ -27,6 +27,8 @@ jobs:
           cache: true
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      - name: Check formatting
+        run: pnpm run format:check
       - name: Lint
         run: pnpm run lint
       - name: Build

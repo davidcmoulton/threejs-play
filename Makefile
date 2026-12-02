@@ -21,6 +21,14 @@ lint: node_modules
 lint-fix: node_modules
 	pnpm run lint:fix
 
+.PHONY: format
+format: node_modules
+	pnpm run format
+
+.PHONY: format-check
+format-check: node_modules
+	pnpm run format:check
+
 .PHONY: clean
 clean:
 	rm -rf dist/*
