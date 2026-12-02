@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import { type TweakableMesh } from '../mesh';
 import { GUI } from 'lil-gui';
 import { sceneData } from '../../data';
 import * as geometry from '../../geometry';
@@ -11,24 +11,19 @@ const data: Data = {
   subdivisions: sceneData.geometry.box.subdivisions.x,
 };
 
-const updateBoxSubdivisions =
-  (mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>) => () => {
-    mesh.geometry.dispose();
-    mesh.geometry = geometry.create('box');
-  };
+const updateBoxSubdivisions = (mesh: TweakableMesh) => () => {
+  mesh.geometry.dispose();
+  mesh.geometry = geometry.create('box');
+};
 
-const updateAllBoxSubdivisions =
-  (mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>) => () => {
-    sceneData.geometry.box.subdivisions.x = data.subdivisions;
-    sceneData.geometry.box.subdivisions.y = data.subdivisions;
-    sceneData.geometry.box.subdivisions.z = data.subdivisions;
-    updateBoxSubdivisions(mesh)();
-  };
+const updateAllBoxSubdivisions = (mesh: TweakableMesh) => () => {
+  sceneData.geometry.box.subdivisions.x = data.subdivisions;
+  sceneData.geometry.box.subdivisions.y = data.subdivisions;
+  sceneData.geometry.box.subdivisions.z = data.subdivisions;
+  updateBoxSubdivisions(mesh)();
+};
 
-export const build = (
-  mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>,
-  parentFolder: GUI,
-): GUI => {
+export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
   const folder = parentFolder.addFolder('Box geometry');
 
   folder.close();

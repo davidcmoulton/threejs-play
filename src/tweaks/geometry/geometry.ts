@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import { type TweakableMesh } from '../mesh';
 import { GUI } from 'lil-gui';
 import * as geometry from '../../geometry';
 import * as boxGui from './box';
@@ -22,21 +22,13 @@ const data: Data = {
   },
 };
 
-const changeGeometry =
-  (
-    mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>,
-    geometryFolders: folders.GeometryFolders,
-  ) =>
-  () => {
-    mesh.geometry.dispose();
-    mesh.geometry = geometry.create(data.geometries.current);
-    folders.onlyExpandForCurrentGeometry(data.geometries.current, geometryFolders);
-  };
+const changeGeometry = (mesh: TweakableMesh, geometryFolders: folders.GeometryFolders) => () => {
+  mesh.geometry.dispose();
+  mesh.geometry = geometry.create(data.geometries.current);
+  folders.onlyExpandForCurrentGeometry(data.geometries.current, geometryFolders);
+};
 
-export const build = (
-  mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>,
-  tweaksGui: GUI,
-) => {
+export const build = (mesh: TweakableMesh, tweaksGui: GUI) => {
   const geometriesFolder = tweaksGui.addFolder('GEOMETRIES');
   const currentGeometryController = geometriesFolder
     .add(data.geometries, 'current', data.geometries.supported)

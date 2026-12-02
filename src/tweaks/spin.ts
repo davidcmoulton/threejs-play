@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import { type TweakableMesh } from './mesh';
 import { gsap } from 'gsap';
 import { GUI } from 'lil-gui';
 
@@ -10,7 +10,7 @@ const spinOnce =
   (
     axis: Axis,
     direction: 'positive' | 'negative',
-    mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>,
+    mesh: TweakableMesh,
     targetRotation: TargetRotation,
   ) =>
   () => {
@@ -36,10 +36,7 @@ type SpinFunctions = {
   spinLeft: SpinFunction;
 };
 
-export const build = (
-  mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>,
-  tweaksGui: GUI,
-): void => {
+export const build = (mesh: TweakableMesh, tweaksGui: GUI): void => {
   const targetRotation: TargetRotation = {
     x: mesh.rotation.x,
     y: mesh.rotation.y,

@@ -1,17 +1,14 @@
-import * as THREE from 'three';
+import { type TweakableMesh } from '../mesh';
 import { GUI } from 'lil-gui';
 import { sceneData } from '../../data';
 import * as geometry from '../../geometry';
 
-const update = (mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>) => () => {
+const update = (mesh: TweakableMesh) => () => {
   mesh.geometry.dispose();
   mesh.geometry = geometry.create('circle');
 };
 
-export const build = (
-  mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>,
-  parentFolder: GUI,
-): GUI => {
+export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
   const folder = parentFolder.addFolder('Circle geometry');
 
   folder.close();
