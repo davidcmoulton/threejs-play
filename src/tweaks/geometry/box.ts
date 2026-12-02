@@ -19,11 +19,11 @@ const updateBoxSubdivisions =
 
 const updateAllBoxSubdivisions = (
   mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>,
-) => {
+) => () => {
   sceneData.geometry.box.subdivisions.x = data.subdivisions;
   sceneData.geometry.box.subdivisions.y = data.subdivisions;
   sceneData.geometry.box.subdivisions.z = data.subdivisions;
-  updateBoxSubdivisions(mesh);
+  updateBoxSubdivisions(mesh)();
 };
 
 export const build = (
@@ -64,5 +64,5 @@ export const build = (
     .max(20)
     .step(1)
     .name('subdivisions (x,y,z)')
-    .onFinishChange(updateAllBoxSubdivisions);
+    .onFinishChange(updateAllBoxSubdivisions(mesh));
 };
