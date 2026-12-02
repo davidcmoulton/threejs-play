@@ -23,11 +23,14 @@ const data: Data = {
 };
 
 const changeGeometry =
-  (mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>, geometriesFolder: GUI) =>
+  (
+    mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>,
+    geometryFolders: folders.GeometryFolders,
+  ) =>
   () => {
     mesh.geometry.dispose();
     mesh.geometry = geometry.create(data.geometries.current);
-    folders.onlyExpandForCurrentGeometry(data.geometries.current, geometriesFolder);
+    folders.onlyExpandForCurrentGeometry(data.geometries.current, geometryFolders);
   };
 
 export const build = (
@@ -35,16 +38,18 @@ export const build = (
   tweaksGui: GUI,
 ) => {
   const geometriesFolder = tweaksGui.addFolder('GEOMETRIES');
-  geometriesFolder
+  const currentGeometryController = geometriesFolder
     .add(data.geometries, 'current', data.geometries.supported)
-    .name('Current geometry')
-    .onChange(changeGeometry(mesh, geometriesFolder));
+    .name('Current geometry');
 
-  boxGui.build(mesh, geometriesFolder);
-  capsuleGui.build(mesh, geometriesFolder);
-  circleGui.build(mesh, geometriesFolder);
-  coneGui.build(mesh, geometriesFolder);
-  cyclinderGui.build(mesh, geometriesFolder);
+  const geometryFolders: folders.GeometryFolders = {
+    box: boxGui.build(mesh, geometriesFolder),
+    capsule: capsuleGui.build(mesh, geometriesFolder),
+    circle: circleGui.build(mesh, geometriesFolder),
+    cone: coneGui.build(mesh, geometriesFolder),
+    cylinder: cyclinderGui.build(mesh, geometriesFolder),
+  };
 
-  folders.onlyExpandForCurrentGeometry(data.geometries.current, geometriesFolder);
+  currentGeometryController.onChange(changeGeometry(mesh, geometryFolders));
+  folders.onlyExpandForCurrentGeometry(data.geometries.current, geometryFolders);
 };

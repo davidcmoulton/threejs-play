@@ -1,14 +1,14 @@
 import { GUI } from 'lil-gui';
 import { SupportedGeometry } from '../../geometry';
 
+export type GeometryFolders = Record<SupportedGeometry, GUI>;
+
 export const onlyExpandForCurrentGeometry = (
   currentGeometry: SupportedGeometry,
-  geometriesFolder: GUI,
+  geometryFolders: GeometryFolders,
 ) => {
-  const geometryNameLowerCase = currentGeometry.toLowerCase();
-
-  geometriesFolder.folders.forEach((folder) => {
-    if (folder._title.toLowerCase().includes(geometryNameLowerCase)) {
+  Object.entries(geometryFolders).forEach(([geometry, folder]) => {
+    if (geometry === currentGeometry) {
       folder.open();
     } else {
       folder.close();

@@ -11,7 +11,7 @@ const update = (mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>)
 export const build = (
   mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>,
   parentFolder: GUI,
-) => {
+): GUI => {
   const folder = parentFolder.addFolder('Capsule geometry');
 
   folder.close();
@@ -55,4 +55,6 @@ export const build = (
     .step(1)
     .name('Height segments')
     .onFinishChange(update(mesh));
+
+  return folder;
 };

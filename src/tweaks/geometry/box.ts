@@ -28,7 +28,7 @@ const updateAllBoxSubdivisions =
 export const build = (
   mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>,
   parentFolder: GUI,
-) => {
+): GUI => {
   const folder = parentFolder.addFolder('Box geometry');
 
   folder.close();
@@ -67,4 +67,6 @@ export const build = (
     .step(1)
     .name('subdivisions (x,y,z)')
     .onFinishChange(updateAllBoxSubdivisions(mesh));
+
+  return folder;
 };

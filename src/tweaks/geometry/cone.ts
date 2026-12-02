@@ -11,7 +11,7 @@ const update = (mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>)
 export const build = (
   mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>,
   parentFolder: GUI,
-) => {
+): GUI => {
   const folder = parentFolder.addFolder('Cone geometry');
 
   folder.close();
@@ -65,4 +65,6 @@ export const build = (
     .setValue(Math.PI * 2)
     .name('Theta length')
     .onFinishChange(update(mesh));
+
+  return folder;
 };
