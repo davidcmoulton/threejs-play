@@ -76,7 +76,7 @@ scene.add(camera);
 
 const dom = buildDom(sceneData.sizes);
 
-const renderer = new THREE.WebGLRenderer({ canvas: dom.canvas });
+const renderer = new THREE.WebGLRenderer({ canvas: dom.canvas, antialias: true });
 renderToSize({ renderer, scene, camera }, sceneData.sizes);
 
 const controls = new OrbitControls(camera, dom.canvas);
