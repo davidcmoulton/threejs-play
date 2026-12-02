@@ -29,6 +29,9 @@ format: node_modules
 format-check: node_modules
 	pnpm run format:check
 
+.PHONY: check
+check: format lint
+
 .PHONY: clean
 clean:
 	rm -rf dist/*
