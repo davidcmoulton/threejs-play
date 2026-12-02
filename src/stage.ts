@@ -74,7 +74,7 @@ const camera = new THREE.PerspectiveCamera(75, getAspect(sceneData.sizes), 0.1, 
 camera.position.set(0, 0, 3);
 scene.add(camera);
 
-const dom = buildDom(sceneData.sizes);
+const dom = buildDom();
 
 const renderer = new THREE.WebGLRenderer({ canvas: dom.canvas, antialias: true });
 renderToSize({ renderer, scene, camera }, sceneData.sizes);
