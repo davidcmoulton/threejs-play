@@ -25,6 +25,7 @@ const data: Data = {
 const changeGeometry =
   (mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>, geometriesFolder: GUI) =>
   () => {
+    mesh.geometry.dispose();
     mesh.geometry = geometry.create(data.geometries.current);
     folders.onlyExpandForCurrentGeometry(data.geometries.current, geometriesFolder);
   };
