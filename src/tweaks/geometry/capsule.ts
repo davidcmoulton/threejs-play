@@ -39,7 +39,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
 
   folder
     .add(sceneData.geometry.capsule, 'radialSegments')
-    .min(1)
+    .min(3)
     .max(20)
     .step(1)
     .name('Radial segments')
