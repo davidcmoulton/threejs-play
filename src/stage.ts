@@ -40,6 +40,7 @@ const animate = (
   const { renderer, scene, camera } = renderEssentials;
 
   const tick = () => {
+    // timer not used yet. Keeping this here as an aide-memoire.
     timer.update();
     controls.update();
     renderer.render(scene, camera);
@@ -65,6 +66,7 @@ scene.add(mesh);
 
 const camera = new THREE.PerspectiveCamera(75, getAspect(sceneData.sizes), 0.1, 100);
 camera.position.set(0, 0, 3);
+// strictly speaking only needed when objects are added to the camera, but this is where you'd do it.
 scene.add(camera);
 
 const dom = buildDom();
