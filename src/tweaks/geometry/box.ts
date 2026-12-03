@@ -26,7 +26,7 @@ const updateAllBoxSubdivisions = (mesh: TweakableMesh) => () => {
 export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
   const folder = parentFolder.addFolder('Box geometry');
 
-  folder.close();
+  folder.hide();
 
   folder
     .add(sceneData.geometry.box.subdivisions, 'x')

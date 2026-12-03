@@ -9,9 +9,9 @@ export const onlyExpandForCurrentGeometry = (
 ) => {
   Object.entries(geometryFolders).forEach(([geometry, folder]) => {
     if (geometry === currentGeometry) {
-      folder.open();
+      folder.show();
     } else {
-      folder.close();
+      folder.hide();
     }
   });
 };
