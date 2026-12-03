@@ -12,6 +12,10 @@
   },
   "ignorePatterns": ["dist", "static"],
   "rules": {
-    "no-underscore-dangle": ["error", { "allow": ["_hidden"] }]
+    "no-underscore-dangle": ["error", { "allow": ["_hidden"] }],
+    "typescript/consistent-type-imports": [
+      "error",
+      { "prefer": "type-imports", "fixStyle": "inline-type-imports" }
+    ]
   }
 }

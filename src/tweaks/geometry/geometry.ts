@@ -1,5 +1,5 @@
 import { type TweakableMesh } from '../mesh';
-import { GUI } from 'lil-gui';
+import { type GUI } from 'lil-gui';
 import * as geometry from '../../geometry';
 import * as boxGui from './box';
 import * as capsuleGui from './capsule';
