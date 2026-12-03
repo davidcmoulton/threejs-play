@@ -38,10 +38,10 @@ const animate = (
 ) => {
   const timer = new THREE.Timer();
 
+  const { renderer, scene, camera } = renderEssentials;
   const tick = () => {
     timer.update();
 
-    const { renderer, scene, camera } = renderEssentials;
     controls.update();
     renderer.render(scene, camera);
     window.requestAnimationFrame(tick);
