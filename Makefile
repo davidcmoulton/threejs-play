@@ -30,7 +30,9 @@ format-check: node_modules
 	pnpm run format:check
 
 .PHONY: check
-check: format lint
+check:
+	$(MAKE) format
+	$(MAKE) lint
 
 .PHONY: clean
 clean:
