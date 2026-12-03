@@ -56,8 +56,60 @@ const createCylinderGeometry = () => {
   );
 };
 
-export const supportedGeometries = ['box', 'capsule', 'circle', 'cone', 'cylinder'] as const;
+export const supportedGeometries = [
+  'box',
+  'capsule',
+  'circle',
+  'cone',
+  'cylinder',
+  'dodecahedron',
+  'icosahedron',
+  'octahedron',
+  'plane',
+  'ring',
+] as const;
 export type SupportedGeometry = (typeof supportedGeometries)[number];
+
+const createDodecahedronGeometry = () => {
+  return new THREE.DodecahedronGeometry(
+    sceneData.geometry.dodecahedron.radius,
+    sceneData.geometry.dodecahedron.detail,
+  );
+};
+
+const createIcosahedronGeometry = () => {
+  return new THREE.IcosahedronGeometry(
+    sceneData.geometry.icosahedron.radius,
+    sceneData.geometry.icosahedron.detail,
+  );
+};
+
+const createOctahedronGeometry = () => {
+  return new THREE.OctahedronGeometry(
+    sceneData.geometry.octahedron.radius,
+    sceneData.geometry.octahedron.detail,
+  );
+};
+
+const createPlaneGeometry = () => {
+  return new THREE.PlaneGeometry(
+    sceneData.geometry.plane.width,
+    sceneData.geometry.plane.height,
+    sceneData.geometry.plane.widthSegments,
+    sceneData.geometry.plane.heightSegments,
+  );
+};
+
+const createRingGeometry = () => {
+  return new THREE.RingGeometry(
+    sceneData.geometry.ring.innerRadius,
+    sceneData.geometry.ring.outerRadius,
+    sceneData.geometry.ring.thetaSegments,
+    sceneData.geometry.ring.phiSegments,
+    sceneData.geometry.ring.thetaStart,
+    sceneData.geometry.ring.thetaLength,
+  );
+};
 
 const creators: Record<SupportedGeometry, () => THREE.BufferGeometry> = {
   box: createBoxGeometry,
@@ -65,6 +117,11 @@ const creators: Record<SupportedGeometry, () => THREE.BufferGeometry> = {
   circle: createCircleGeometry,
   cone: createConeGeometry,
   cylinder: createCylinderGeometry,
+  dodecahedron: createDodecahedronGeometry,
+  icosahedron: createIcosahedronGeometry,
+  octahedron: createOctahedronGeometry,
+  plane: createPlaneGeometry,
+  ring: createRingGeometry,
 };
 
 export const create = (geometry: SupportedGeometry) => creators[geometry]();

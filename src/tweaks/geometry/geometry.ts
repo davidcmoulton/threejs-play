@@ -6,6 +6,11 @@ import * as capsuleGui from './capsule';
 import * as circleGui from './circle';
 import * as coneGui from './cone';
 import * as cylinderGui from './cylinder';
+import * as dodecahedronGui from './dodecahedron';
+import * as icosahedronGui from './icosahedron';
+import * as octahedronGui from './octahedron';
+import * as planeGui from './plane';
+import * as ringGui from './ring';
 import * as folders from './folders';
 
 type Data = {
@@ -18,6 +23,7 @@ type Data = {
 const data: Data = {
   geometries: {
     supported: geometry.supportedGeometries,
+    // TODO: create the correct geometry on page load when starting current isn't 'box'
     current: 'box',
   },
 };
@@ -40,6 +46,11 @@ export const build = (mesh: TweakableMesh, tweaksGui: GUI) => {
     circle: circleGui.build(mesh, geometriesFolder),
     cone: coneGui.build(mesh, geometriesFolder),
     cylinder: cylinderGui.build(mesh, geometriesFolder),
+    dodecahedron: dodecahedronGui.build(mesh, geometriesFolder),
+    icosahedron: icosahedronGui.build(mesh, geometriesFolder),
+    octahedron: octahedronGui.build(mesh, geometriesFolder),
+    plane: planeGui.build(mesh, geometriesFolder),
+    ring: ringGui.build(mesh, geometriesFolder),
   };
 
   currentGeometryController.onChange(changeGeometry(mesh, geometryFolders));

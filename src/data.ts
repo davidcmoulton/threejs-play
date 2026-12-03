@@ -50,6 +50,37 @@ type Cylinder = {
   thetaLength: number;
 };
 
+type Dodecahedron = {
+  radius: number;
+  detail: number;
+};
+
+type Icosahedron = {
+  radius: number;
+  detail: number;
+};
+
+type Octahedron = {
+  radius: number;
+  detail: number;
+};
+
+type Plane = {
+  width: number;
+  height: number;
+  widthSegments: number;
+  heightSegments: number;
+};
+
+type Ring = {
+  innerRadius: number;
+  outerRadius: number;
+  thetaSegments: number;
+  phiSegments: number;
+  thetaStart: number;
+  thetaLength: number;
+};
+
 export type SceneData = {
   sizes: Sizes;
   colours: {
@@ -61,6 +92,11 @@ export type SceneData = {
     circle: Circle;
     cone: Cone;
     cylinder: Cylinder;
+    dodecahedron: Dodecahedron;
+    icosahedron: Icosahedron;
+    octahedron: Octahedron;
+    plane: Plane;
+    ring: Ring;
   };
 };
 
@@ -112,6 +148,32 @@ export const sceneData: SceneData = {
       radialSegments: 32,
       heightSegments: 1,
       openEnded: false,
+      thetaStart: 0,
+      thetaLength: Math.PI * 2,
+    },
+    dodecahedron: {
+      radius: 1,
+      detail: 0,
+    },
+    icosahedron: {
+      radius: 1,
+      detail: 0,
+    },
+    octahedron: {
+      radius: 1,
+      detail: 0,
+    },
+    plane: {
+      height: 1,
+      width: 1,
+      heightSegments: 1,
+      widthSegments: 1,
+    },
+    ring: {
+      innerRadius: 0.5,
+      outerRadius: 1,
+      thetaSegments: 32,
+      phiSegments: 1,
       thetaStart: 0,
       thetaLength: Math.PI * 2,
     },
