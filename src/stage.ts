@@ -37,17 +37,15 @@ const animate = (
   controls: OrbitControls<THREE.PerspectiveCamera>,
 ) => {
   const timer = new THREE.Timer();
-
   const { renderer, scene, camera } = renderEssentials;
+
   const tick = () => {
     timer.update();
-
     controls.update();
     renderer.render(scene, camera);
-    window.requestAnimationFrame(tick);
   };
 
-  tick();
+  renderer.setAnimationLoop(tick);
 };
 
 const toggleFullScreenFor = (element: HTMLElement) => () => {
