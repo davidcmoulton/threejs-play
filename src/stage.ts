@@ -80,6 +80,6 @@ controls.enableDamping = true;
 animate({ renderer, scene, camera }, controls);
 
 window.addEventListener('resize', fitToViewport({ renderer, scene, camera }, sceneData.sizes));
-window.addEventListener('dblclick', toggleFullScreenFor(dom.wrapper));
+dom.canvas.addEventListener('dblclick', toggleFullScreenFor(dom.canvas), true);
 
 buildTweaksGui(dom.wrapper, mesh);
