@@ -5,7 +5,7 @@ import * as boxGui from './box';
 import * as capsuleGui from './capsule';
 import * as circleGui from './circle';
 import * as coneGui from './cone';
-import * as cyclinderGui from './cylinder';
+import * as cylinderGui from './cylinder';
 import * as folders from './folders';
 
 type Data = {
@@ -39,7 +39,7 @@ export const build = (mesh: TweakableMesh, tweaksGui: GUI) => {
     capsule: capsuleGui.build(mesh, geometriesFolder),
     circle: circleGui.build(mesh, geometriesFolder),
     cone: coneGui.build(mesh, geometriesFolder),
-    cylinder: cyclinderGui.build(mesh, geometriesFolder),
+    cylinder: cylinderGui.build(mesh, geometriesFolder),
   };
 
   currentGeometryController.onChange(changeGeometry(mesh, geometryFolders));
