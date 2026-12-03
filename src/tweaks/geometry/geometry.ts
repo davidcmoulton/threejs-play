@@ -10,14 +10,14 @@ import * as folders from './folders';
 
 type Data = {
   geometries: {
-    supported: Array<geometry.SupportedGeometry>;
+    supported: ReadonlyArray<geometry.SupportedGeometry>;
     current: geometry.SupportedGeometry;
   };
 };
 
 const data: Data = {
   geometries: {
-    supported: ['box', 'capsule', 'circle', 'cone', 'cylinder'] as const,
+    supported: geometry.supportedGeometries,
     current: 'box',
   },
 };
