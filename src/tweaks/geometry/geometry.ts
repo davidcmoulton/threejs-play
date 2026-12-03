@@ -17,7 +17,7 @@ type Data = {
 
 const data: Data = {
   geometries: {
-    supported: ['box', 'capsule', 'circle', 'cone', 'cylinder'],
+    supported: ['box', 'capsule', 'circle', 'cone', 'cylinder'] as const,
     current: 'box',
   },
 };

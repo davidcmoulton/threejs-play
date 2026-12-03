@@ -56,20 +56,15 @@ const createCylinderGeometry = () => {
   );
 };
 
-export type SupportedGeometry = 'box' | 'capsule' | 'circle' | 'cone' | 'cylinder';
+export const supportedGeometries = ['box', 'capsule', 'circle', 'cone', 'cylinder'] as const;
+export type SupportedGeometry = (typeof supportedGeometries)[number];
 
-// oxlint-disable-next-line typescript/consistent-return
-export const create = (geometry: SupportedGeometry): THREE.BufferGeometry => {
-  switch (geometry) {
-    case 'capsule':
-      return createCapsuleGeometry();
-    case 'circle':
-      return createCircleGeometry();
-    case 'cone':
-      return createConeGeometry();
-    case 'cylinder':
-      return createCylinderGeometry();
-    case 'box':
-      return createBoxGeometry();
-  }
+const creators: Record<SupportedGeometry, () => THREE.BufferGeometry> = {
+  box: createBoxGeometry,
+  capsule: createCapsuleGeometry,
+  circle: createCircleGeometry,
+  cone: createConeGeometry,
+  cylinder: createCylinderGeometry,
 };
+
+export const create = (geometry: SupportedGeometry) => creators[geometry]();
