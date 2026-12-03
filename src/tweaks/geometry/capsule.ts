@@ -17,7 +17,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .add(sceneData.geometry.capsule, 'radius')
     .min(1)
     .max(20)
-    .step(1)
+    .step(0.01)
     .name('Radius')
     .onFinishChange(update(mesh));
 
@@ -25,7 +25,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .add(sceneData.geometry.capsule, 'height')
     .min(1)
     .max(20)
-    .step(1)
+    .step(0.01)
     .name('Height')
     .onFinishChange(update(mesh));
 
