@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Triangles</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #111;
+      }
+      canvas {
+        display: block;
+      }
+      #info {
+        position: fixed;
+        top: 8px;
+        left: 8px;
+        color: #eee;
+        font:
+          14px/1.4 ui-monospace,
+          monospace;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas></canvas>
+    <div id="info"></div>
+    <script type="module">
+      import * as THREE from 'three';
+      import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+      // prettier-ignore
+      const positions = new Float32Array([
+        -1, -1, 0,
+         1, -1, 0,
+         0,  1, 0,
+      ]);
+
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+      const material = new THREE.MeshBasicMaterial({ color: '#ffcc00', wireframe: false });
+      const mesh = new THREE.Mesh(geometry, material);
+
+      const scene = new THREE.Scene();
+      scene.add(mesh);
+      scene.add(new THREE.AxesHelper(1.5));
+
+      const camera = new THREE.PerspectiveCamera(
+        75,
+        window.innerWidth / window.innerHeight,
+        0.1,
+        100,
+      );
+      camera.position.set(0, 0, 3);
+
+      const canvas = document.querySelector('canvas');
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+
+      const controls = new OrbitControls(camera, canvas);
+      controls.enableDamping = true;
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      const info = document.querySelector('#info');
+
+      renderer.setAnimationLoop(() => {
+        controls.update();
+        renderer.render(scene, camera);
+        info.textContent = `vertices: ${positions.length / 3};  triangles sent to GPU: ${renderer.info.render.triangles}`;
+      });
+    </script>
+  </body>
+</html>
