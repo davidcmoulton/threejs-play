@@ -4,14 +4,6 @@ import * as geometry from '../../geometry';
 import { type TweakableMesh } from '../mesh';
 import { type Aeroplane } from './easter-eggs/aeroplane';
 
-type Data = {
-  davids: boolean;
-};
-
-const data: Data = {
-  davids: false,
-};
-
 export type Refresh = (currentGeometry: geometry.SupportedGeometry) => void;
 
 type PlaneGui = {
@@ -67,9 +59,9 @@ export const build = (mesh: TweakableMesh, aeroplane: Aeroplane, parentFolder: G
 
   const refresh: Refresh = (currentGeometry) => {
     if (currentGeometry !== 'plane') {
-      data.davids = false;
+      geometry.data.plane.davids = false;
     }
-    const aeroplaneShown = currentGeometry === 'plane' && data.davids;
+    const aeroplaneShown = currentGeometry === 'plane' && geometry.data.plane.davids;
     if (aeroplaneShown && !aeroplaneWasShown) {
       wireframeBeforeAeroplane = mesh.material.wireframe;
       setWireframe(false);
@@ -85,7 +77,7 @@ export const build = (mesh: TweakableMesh, aeroplane: Aeroplane, parentFolder: G
   };
 
   folder
-    .add(data, 'davids')
+    .add(geometry.data.plane, 'davids')
     .name("David's")
     .listen()
     .onChange(() => refresh('plane'));

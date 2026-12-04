@@ -65,6 +65,7 @@ type Plane = {
   height: number;
   widthSegments: number;
   heightSegments: number;
+  davids: boolean;
 };
 
 type Ring = {
@@ -149,6 +150,7 @@ export const data: Data = {
     width: 1,
     heightSegments: 1,
     widthSegments: 1,
+    davids: false,
   },
   ring: {
     innerRadius: 1,
