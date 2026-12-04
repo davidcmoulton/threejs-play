@@ -96,6 +96,6 @@ controls.enableDamping = true;
 animate({ renderer, scene, camera }, controls, aeroplane);
 
 window.addEventListener('resize', fitToViewport({ renderer, scene, camera }, getSizes()));
-dom.canvas.addEventListener('dblclick', toggleFullScreenFor(dom.canvas));
+dom.canvas.addEventListener('dblclick', toggleFullScreenFor(dom.wrapper));
 
 buildTweaksGui(dom.wrapper, mesh, aeroplane);
