@@ -133,7 +133,8 @@
       renderer.setAnimationLoop(() => {
         controls.update();
         renderer.render(scene, camera);
-        info.textContent = `vertices: ${positions.length / 3};  triangles sent to GPU (includes axis labels): ${renderer.info.render.triangles}`;
+        // subtracting 6 from the triangles is a quick hack to ignore those created by the axis labels. Not robust but fine for this quick demo
+        info.textContent = `vertices: ${positions.length / 3};  triangles sent to GPU: ${renderer.info.render.triangles - 6}`;
       });
     </script>
   </body>
