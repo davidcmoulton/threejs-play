@@ -8,9 +8,9 @@ const createBoxGeometry = () => {
     data.box.width,
     data.box.height,
     data.box.depth,
-    data.box.subdivisions.x,
-    data.box.subdivisions.y,
-    data.box.subdivisions.z,
+    data.box.widthSegments,
+    data.box.heightSegments,
+    data.box.depthSegments,
   );
 };
 

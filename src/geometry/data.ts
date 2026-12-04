@@ -2,11 +2,9 @@ type Box = {
   width: number;
   height: number;
   depth: number;
-  subdivisions: {
-    x: number;
-    y: number;
-    z: number;
-  };
+  widthSegments: number;
+  heightSegments: number;
+  depthSegments: number;
 };
 
 type Capsule = {
@@ -95,11 +93,9 @@ export const data: Data = {
     width: 1,
     height: 1,
     depth: 1,
-    subdivisions: {
-      x: 2,
-      y: 2,
-      z: 2,
-    },
+    widthSegments: 2,
+    heightSegments: 2,
+    depthSegments: 2,
   },
   capsule: {
     radius: 1,

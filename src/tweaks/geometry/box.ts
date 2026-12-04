@@ -2,26 +2,7 @@ import { type GUI } from 'lil-gui';
 
 import * as geometry from '../../geometry/';
 import { type TweakableMesh } from '../mesh';
-
-type Data = {
-  subdivisions: number;
-};
-
-const data: Data = {
-  subdivisions: geometry.data.box.subdivisions.x,
-};
-
-const updateBoxSubdivisions = (mesh: TweakableMesh) => () => {
-  mesh.geometry.dispose();
-  mesh.geometry = geometry.create('box');
-};
-
-const updateAllBoxSubdivisions = (mesh: TweakableMesh) => () => {
-  geometry.data.box.subdivisions.x = data.subdivisions;
-  geometry.data.box.subdivisions.y = data.subdivisions;
-  geometry.data.box.subdivisions.z = data.subdivisions;
-  updateBoxSubdivisions(mesh)();
-};
+import { update } from './update';
 
 export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
   const folder = parentFolder.addFolder('Box geometry');
@@ -29,39 +10,31 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
   folder.hide();
 
   folder
-    .add(geometry.data.box.subdivisions, 'x')
+    .add(geometry.data.box, 'widthSegments')
     .min(1)
     .max(20)
     .step(1)
     .listen()
-    .name('subdivisions X')
-    .onFinishChange(updateBoxSubdivisions(mesh));
+    .name('Width segments')
+    .onFinishChange(update('box', mesh));
 
   folder
-    .add(geometry.data.box.subdivisions, 'y')
+    .add(geometry.data.box, 'heightSegments')
     .min(1)
     .max(20)
     .step(1)
     .listen()
-    .name('subdivisions Y')
-    .onFinishChange(updateBoxSubdivisions(mesh));
+    .name('Height segments')
+    .onFinishChange(update('box', mesh));
 
   folder
-    .add(geometry.data.box.subdivisions, 'z')
+    .add(geometry.data.box, 'depthSegments')
     .min(1)
     .max(20)
     .step(1)
     .listen()
-    .name('subdivisions Z')
-    .onFinishChange(updateBoxSubdivisions(mesh));
-
-  folder
-    .add(data, 'subdivisions')
-    .min(1)
-    .max(20)
-    .step(1)
-    .name('subdivisions (x,y,z)')
-    .onFinishChange(updateAllBoxSubdivisions(mesh));
+    .name('Depth segments')
+    .onFinishChange(update('box', mesh));
 
   return folder;
 };
