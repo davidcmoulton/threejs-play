@@ -2,11 +2,7 @@ import { type GUI } from 'lil-gui';
 
 import * as geometry from '../../geometry';
 import { type TweakableMesh } from '../mesh';
-
-const update = (mesh: TweakableMesh) => () => {
-  mesh.geometry.dispose();
-  mesh.geometry = geometry.create('dodecahedron');
-};
+import { update } from './update';
 
 export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
   const folder = parentFolder.addFolder('Dodecahedron geometry');
@@ -19,7 +15,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .max(30)
     .step(0.01)
     .name('Radius')
-    .onFinishChange(update(mesh));
+    .onFinishChange(update('dodecahedron', mesh));
 
   folder
     .add(geometry.data.dodecahedron, 'detail')
@@ -27,7 +23,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .max(30)
     .step(1)
     .name('Detail')
-    .onFinishChange(update(mesh));
+    .onFinishChange(update('cylinder', mesh));
 
   return folder;
 };

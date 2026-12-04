@@ -2,11 +2,7 @@ import { type GUI } from 'lil-gui';
 
 import * as geometry from '../../geometry';
 import { type TweakableMesh } from '../mesh';
-
-const update = (mesh: TweakableMesh) => () => {
-  mesh.geometry.dispose();
-  mesh.geometry = geometry.create('ring');
-};
+import { update } from './update';
 
 export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
   const folder = parentFolder.addFolder('Ring geometry');
@@ -18,14 +14,14 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .min(0)
     .max(30)
     .name('Inner radius')
-    .onFinishChange(update(mesh));
+    .onFinishChange(update('ring', mesh));
 
   folder
     .add(geometry.data.ring, 'outerRadius')
     .min(0)
     .max(30)
     .name('Outer radius')
-    .onFinishChange(update(mesh));
+    .onFinishChange(update('ring', mesh));
 
   folder
     .add(geometry.data.ring, 'thetaSegments')
@@ -33,7 +29,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .max(100)
     .step(1)
     .name('Theta segments')
-    .onFinishChange(update(mesh));
+    .onFinishChange(update('ring', mesh));
 
   folder
     .add(geometry.data.ring, 'phiSegments')
@@ -41,21 +37,21 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .max(10)
     .step(1)
     .name('Phi segments')
-    .onFinishChange(update(mesh));
+    .onFinishChange(update('ring', mesh));
 
   folder
     .add(geometry.data.ring, 'thetaStart')
     .min(0)
     .max(Math.PI * 2)
     .name('Theta start')
-    .onFinishChange(update(mesh));
+    .onFinishChange(update('ring', mesh));
 
   folder
     .add(geometry.data.ring, 'thetaLength')
     .min(0)
     .max(Math.PI * 2)
     .name('Theta length')
-    .onFinishChange(update(mesh));
+    .onFinishChange(update('ring', mesh));
 
   return folder;
 };

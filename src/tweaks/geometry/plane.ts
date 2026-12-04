@@ -3,6 +3,7 @@ import { type Controller, type GUI } from 'lil-gui';
 import * as geometry from '../../geometry';
 import { type TweakableMesh } from '../mesh';
 import { type Aeroplane } from './easter-eggs/aeroplane';
+import { update } from './update';
 
 export type Refresh = (currentGeometry: geometry.SupportedGeometry) => void;
 
@@ -11,18 +12,18 @@ type PlaneGui = {
   refresh: Refresh;
 };
 
-const update = (mesh: TweakableMesh) => () => {
-  mesh.geometry.dispose();
-  mesh.geometry = geometry.create('plane');
-};
-
 export const build = (mesh: TweakableMesh, aeroplane: Aeroplane, parentFolder: GUI): PlaneGui => {
   const folder = parentFolder.addFolder('Plane geometry');
 
   folder.hide();
 
   const planeControllers: Controller[] = [
-    folder.add(geometry.data.plane, 'width').min(1).max(20).step(1).onFinishChange(update(mesh)),
+    folder
+      .add(geometry.data.plane, 'width')
+      .min(1)
+      .max(20)
+      .step(1)
+      .onFinishChange(update('plane', mesh)),
 
     folder
       .add(geometry.data.plane, 'height')
@@ -30,7 +31,7 @@ export const build = (mesh: TweakableMesh, aeroplane: Aeroplane, parentFolder: G
       .max(20)
       .step(1)
       .name('Height')
-      .onFinishChange(update(mesh)),
+      .onFinishChange(update('plane', mesh)),
 
     folder
       .add(geometry.data.plane, 'widthSegments')
@@ -38,7 +39,7 @@ export const build = (mesh: TweakableMesh, aeroplane: Aeroplane, parentFolder: G
       .max(20)
       .step(1)
       .name('Width segments')
-      .onFinishChange(update(mesh)),
+      .onFinishChange(update('plane', mesh)),
 
     folder
       .add(geometry.data.plane, 'heightSegments')
@@ -46,7 +47,7 @@ export const build = (mesh: TweakableMesh, aeroplane: Aeroplane, parentFolder: G
       .max(20)
       .step(1)
       .name('Height segments')
-      .onFinishChange(update(mesh)),
+      .onFinishChange(update('plane', mesh)),
   ];
 
   let aeroplaneWasShown = false;

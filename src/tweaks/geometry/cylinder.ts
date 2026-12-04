@@ -2,11 +2,7 @@ import { type GUI } from 'lil-gui';
 
 import * as geometry from '../../geometry';
 import { type TweakableMesh } from '../mesh';
-
-const update = (mesh: TweakableMesh) => () => {
-  mesh.geometry.dispose();
-  mesh.geometry = geometry.create('cylinder');
-};
+import { update } from './update';
 
 export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
   const folder = parentFolder.addFolder('Cylinder geometry');
@@ -19,7 +15,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .max(30)
     .step(0.01)
     .name('Radius top')
-    .onFinishChange(update(mesh));
+    .onFinishChange(update('cylinder', mesh));
 
   folder
     .add(geometry.data.cylinder, 'radiusBottom')
@@ -27,7 +23,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .max(30)
     .step(0.01)
     .name('Radius bottom')
-    .onFinishChange(update(mesh));
+    .onFinishChange(update('cylinder', mesh));
 
   folder
     .add(geometry.data.cylinder, 'height')
@@ -35,7 +31,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .max(50)
     .step(0.001)
     .name('Height')
-    .onFinishChange(update(mesh));
+    .onFinishChange(update('cylinder', mesh));
 
   folder
     .add(geometry.data.cylinder, 'radialSegments')
@@ -43,7 +39,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .max(64)
     .step(1)
     .name('Radial segments')
-    .onFinishChange(update(mesh));
+    .onFinishChange(update('cylinder', mesh));
 
   folder
     .add(geometry.data.cylinder, 'heightSegments')
@@ -51,23 +47,26 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .max(64)
     .step(1)
     .name('Height segments')
-    .onFinishChange(update(mesh));
+    .onFinishChange(update('cylinder', mesh));
 
-  folder.add(geometry.data.cylinder, 'openEnded').name('Open ended').onFinishChange(update(mesh));
+  folder
+    .add(geometry.data.cylinder, 'openEnded')
+    .name('Open ended')
+    .onFinishChange(update('cylinder', mesh));
 
   folder
     .add(geometry.data.cylinder, 'thetaStart')
     .min(0)
     .max(Math.PI * 2)
     .name('Theta start')
-    .onFinishChange(update(mesh));
+    .onFinishChange(update('cylinder', mesh));
 
   folder
     .add(geometry.data.cylinder, 'thetaLength')
     .min(0)
     .max(Math.PI * 2)
     .name('Theta length')
-    .onFinishChange(update(mesh));
+    .onFinishChange(update('cylinder', mesh));
 
   return folder;
 };

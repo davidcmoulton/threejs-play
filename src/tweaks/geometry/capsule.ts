@@ -2,11 +2,7 @@ import { type GUI } from 'lil-gui';
 
 import * as geometry from '../../geometry';
 import { type TweakableMesh } from '../mesh';
-
-const update = (mesh: TweakableMesh) => () => {
-  mesh.geometry.dispose();
-  mesh.geometry = geometry.create('capsule');
-};
+import { update } from './update';
 
 export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
   const folder = parentFolder.addFolder('Capsule geometry');
@@ -19,7 +15,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .max(20)
     .step(0.01)
     .name('Radius')
-    .onFinishChange(update(mesh));
+    .onFinishChange(update('capsule', mesh));
 
   folder
     .add(geometry.data.capsule, 'height')
@@ -27,7 +23,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .max(20)
     .step(0.01)
     .name('Height')
-    .onFinishChange(update(mesh));
+    .onFinishChange(update('capsule', mesh));
 
   folder
     .add(geometry.data.capsule, 'capSegments')
@@ -35,7 +31,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .max(20)
     .step(1)
     .name('Capsule segments')
-    .onFinishChange(update(mesh));
+    .onFinishChange(update('capsule', mesh));
 
   folder
     .add(geometry.data.capsule, 'radialSegments')
@@ -43,7 +39,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .max(20)
     .step(1)
     .name('Radial segments')
-    .onFinishChange(update(mesh));
+    .onFinishChange(update('capsule', mesh));
 
   folder
     .add(geometry.data.capsule, 'heightSegments')
@@ -51,7 +47,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .max(20)
     .step(1)
     .name('Height segments')
-    .onFinishChange(update(mesh));
+    .onFinishChange(update('capsule', mesh));
 
   return folder;
 };
