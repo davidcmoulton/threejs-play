@@ -1,8 +1,3 @@
-export type Sizes = {
-  width: number;
-  height: number;
-};
-
 type Box = {
   width: number;
   height: number;
@@ -82,7 +77,6 @@ type Ring = {
 };
 
 export type SceneData = {
-  sizes: Sizes;
   geometry: {
     box: Box;
     capsule: Capsule;
@@ -98,10 +92,6 @@ export type SceneData = {
 };
 
 export const sceneData: SceneData = {
-  sizes: {
-    width: window.innerWidth,
-    height: window.innerHeight,
-  },
   geometry: {
     box: {
       width: 1,
