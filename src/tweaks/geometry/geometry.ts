@@ -15,33 +15,19 @@ import * as octahedronGui from './octahedron';
 import * as planeGui from './plane';
 import * as ringGui from './ring';
 
-type Data = {
-  geometries: {
-    supported: ReadonlyArray<geometry.SupportedGeometry>;
-    current: geometry.SupportedGeometry;
-  };
-};
-
-const data: Data = {
-  geometries: {
-    supported: geometry.supportedGeometries,
-    current: geometry.current,
-  },
-};
-
 const changeGeometry =
   (mesh: TweakableMesh, geometryFolders: folders.GeometryFolders, refreshPlane: planeGui.Refresh) =>
   () => {
     mesh.geometry.dispose();
-    mesh.geometry = geometry.create(data.geometries.current);
-    folders.onlyExpandForCurrentGeometry(data.geometries.current, geometryFolders);
-    refreshPlane(data.geometries.current);
+    mesh.geometry = geometry.create(geometry.current);
+    folders.onlyExpandForCurrentGeometry(geometry.current, geometryFolders);
+    refreshPlane(geometry.current);
   };
 
 export const build = (mesh: TweakableMesh, aeroplane: Aeroplane, tweaksGui: GUI) => {
   const geometriesFolder = tweaksGui.addFolder('GEOMETRIES');
   const currentGeometryController = geometriesFolder
-    .add(data.geometries, 'current', data.geometries.supported)
+    .add(geometry, 'current', geometry.supportedGeometries)
     .name('Current geometry');
 
   const plane = planeGui.build(mesh, aeroplane, geometriesFolder);
@@ -60,5 +46,5 @@ export const build = (mesh: TweakableMesh, aeroplane: Aeroplane, tweaksGui: GUI)
   };
 
   currentGeometryController.onChange(changeGeometry(mesh, geometryFolders, plane.refresh));
-  folders.onlyExpandForCurrentGeometry(data.geometries.current, geometryFolders);
+  folders.onlyExpandForCurrentGeometry(geometry.current, geometryFolders);
 };
