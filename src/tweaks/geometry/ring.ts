@@ -34,6 +34,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .min(3)
     .max(100)
     .setValue(32)
+    .step(1)
     .name('Theta segments')
     .onFinishChange(update(mesh));
 
@@ -42,6 +43,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .min(1)
     .max(10)
     .setValue(1)
+    .step(1)
     .name('Phi segments')
     .onFinishChange(update(mesh));
 
