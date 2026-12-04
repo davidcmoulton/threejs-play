@@ -25,8 +25,7 @@ type Data = {
 const data: Data = {
   geometries: {
     supported: geometry.supportedGeometries,
-    // TODO: create the correct geometry on page load when starting current isn't 'box'
-    current: 'box',
+    current: geometry.current,
   },
 };
 
