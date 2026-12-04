@@ -1,11 +1,11 @@
 import { type GUI } from 'lil-gui';
 
-import { type SupportedGeometry } from '../../geometry';
+import * as geometry from '../../geometry';
 
-export type GeometryFolders = Record<SupportedGeometry, GUI>;
+export type GeometryFolders = Record<geometry.SupportedGeometry, GUI>;
 
 export const onlyExpandForCurrentGeometry = (
-  currentGeometry: SupportedGeometry,
+  currentGeometry: geometry.SupportedGeometry,
   geometryFolders: GeometryFolders,
 ) => {
   Object.entries(geometryFolders).forEach(([geometry, folder]) => {

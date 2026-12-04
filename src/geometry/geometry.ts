@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 
-import { sceneData } from './data';
+import { sceneData } from '../data';
+import { type SupportedGeometry } from './supported';
 
 const createBoxGeometry = () => {
   return new THREE.BoxGeometry(
@@ -56,20 +57,6 @@ const createCylinderGeometry = () => {
     sceneData.geometry.cylinder.thetaLength,
   );
 };
-
-export const supportedGeometries = [
-  'box',
-  'capsule',
-  'circle',
-  'cone',
-  'cylinder',
-  'dodecahedron',
-  'icosahedron',
-  'octahedron',
-  'plane',
-  'ring',
-] as const;
-export type SupportedGeometry = (typeof supportedGeometries)[number];
 
 const createDodecahedronGeometry = () => {
   return new THREE.DodecahedronGeometry(
