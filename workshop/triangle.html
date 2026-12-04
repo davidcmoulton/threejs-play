@@ -57,6 +57,14 @@
       const mesh = new THREE.Mesh(geometry, material);
 
       const scene = new THREE.Scene();
+
+      scene.add(
+        new THREE.LineSegments(
+          new THREE.WireframeGeometry(geometry),
+          new THREE.LineBasicMaterial({ color: '#fff' }),
+        ),
+      );
+
       scene.add(mesh);
       scene.add(new THREE.AxesHelper(1.5));
 
