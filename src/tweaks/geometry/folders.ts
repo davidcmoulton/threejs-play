@@ -1,4 +1,5 @@
 import { type GUI } from 'lil-gui';
+
 import { type SupportedGeometry } from '../../geometry';
 
 export type GeometryFolders = Record<SupportedGeometry, GUI>;

@@ -1,9 +1,10 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
 import { sceneData, type Sizes } from './data';
 import { buildDom } from './dom';
-import { buildTweaksGui } from './tweaks/';
 import * as geometry from './geometry';
+import { buildTweaksGui } from './tweaks/';
 
 type RenderEssentials = {
   renderer: THREE.WebGLRenderer;

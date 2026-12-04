@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+
 import { sceneData } from './data';
 
 const createBoxGeometry = () => {

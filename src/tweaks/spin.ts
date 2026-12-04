@@ -1,6 +1,7 @@
-import { type TweakableMesh } from './mesh';
 import { gsap } from 'gsap';
 import { type GUI } from 'lil-gui';
+
+import { type TweakableMesh } from './mesh';
 
 type Axis = 'x' | 'y' | 'z';
 

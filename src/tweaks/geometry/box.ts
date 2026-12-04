@@ -1,7 +1,8 @@
-import { type TweakableMesh } from '../mesh';
 import { type GUI } from 'lil-gui';
+
 import { sceneData } from '../../data';
 import * as geometry from '../../geometry';
+import { type TweakableMesh } from '../mesh';
 
 type Data = {
   subdivisions: number;

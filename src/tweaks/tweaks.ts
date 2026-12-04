@@ -1,8 +1,9 @@
 import { GUI } from 'lil-gui';
-import { type TweakableMesh } from './mesh';
+
 import { sceneData } from '../data';
-import * as spinGui from './spin';
 import * as geometryGui from './geometry/';
+import { type TweakableMesh } from './mesh';
+import * as spinGui from './spin';
 
 export const buildTweaksGui = (container: HTMLElement, mesh: TweakableMesh) => {
   const tweaksGui = new GUI({

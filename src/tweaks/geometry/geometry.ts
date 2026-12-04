@@ -1,17 +1,18 @@
-import { type TweakableMesh } from '../mesh';
 import { type GUI } from 'lil-gui';
+
 import * as geometry from '../../geometry';
+import { type TweakableMesh } from '../mesh';
 import * as boxGui from './box';
 import * as capsuleGui from './capsule';
 import * as circleGui from './circle';
 import * as coneGui from './cone';
 import * as cylinderGui from './cylinder';
 import * as dodecahedronGui from './dodecahedron';
+import * as folders from './folders';
 import * as icosahedronGui from './icosahedron';
 import * as octahedronGui from './octahedron';
 import * as planeGui from './plane';
 import * as ringGui from './ring';
-import * as folders from './folders';
 
 type Data = {
   geometries: {
