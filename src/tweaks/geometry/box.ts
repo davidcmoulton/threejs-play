@@ -1,7 +1,6 @@
 import { type GUI } from 'lil-gui';
 
-import { sceneData } from '../../data';
-import * as geometry from '../../geometry';
+import * as geometry from '../../geometry/';
 import { type TweakableMesh } from '../mesh';
 
 type Data = {
@@ -9,7 +8,7 @@ type Data = {
 };
 
 const data: Data = {
-  subdivisions: sceneData.geometry.box.subdivisions.x,
+  subdivisions: geometry.defaults.box.subdivisions.x,
 };
 
 const updateBoxSubdivisions = (mesh: TweakableMesh) => () => {
@@ -18,9 +17,9 @@ const updateBoxSubdivisions = (mesh: TweakableMesh) => () => {
 };
 
 const updateAllBoxSubdivisions = (mesh: TweakableMesh) => () => {
-  sceneData.geometry.box.subdivisions.x = data.subdivisions;
-  sceneData.geometry.box.subdivisions.y = data.subdivisions;
-  sceneData.geometry.box.subdivisions.z = data.subdivisions;
+  geometry.defaults.box.subdivisions.x = data.subdivisions;
+  geometry.defaults.box.subdivisions.y = data.subdivisions;
+  geometry.defaults.box.subdivisions.z = data.subdivisions;
   updateBoxSubdivisions(mesh)();
 };
 
@@ -30,7 +29,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
   folder.hide();
 
   folder
-    .add(sceneData.geometry.box.subdivisions, 'x')
+    .add(geometry.defaults.box.subdivisions, 'x')
     .min(1)
     .max(20)
     .step(1)
@@ -39,7 +38,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .onFinishChange(updateBoxSubdivisions(mesh));
 
   folder
-    .add(sceneData.geometry.box.subdivisions, 'y')
+    .add(geometry.defaults.box.subdivisions, 'y')
     .min(1)
     .max(20)
     .step(1)
@@ -48,7 +47,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .onFinishChange(updateBoxSubdivisions(mesh));
 
   folder
-    .add(sceneData.geometry.box.subdivisions, 'z')
+    .add(geometry.defaults.box.subdivisions, 'z')
     .min(1)
     .max(20)
     .step(1)

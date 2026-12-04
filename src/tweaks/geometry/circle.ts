@@ -1,6 +1,5 @@
 import { type GUI } from 'lil-gui';
 
-import { sceneData } from '../../data';
 import * as geometry from '../../geometry';
 import { type TweakableMesh } from '../mesh';
 
@@ -15,7 +14,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
   folder.hide();
 
   folder
-    .add(sceneData.geometry.circle, 'radius')
+    .add(geometry.defaults.circle, 'radius')
     .min(0.1)
     .max(10)
     .step(0.01)
@@ -24,7 +23,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .onFinishChange(update(mesh));
 
   folder
-    .add(sceneData.geometry.circle, 'segments')
+    .add(geometry.defaults.circle, 'segments')
     .min(3)
     .max(500)
     .step(1)
@@ -32,14 +31,14 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .onFinishChange(update(mesh));
 
   folder
-    .add(sceneData.geometry.circle, 'thetaStart')
+    .add(geometry.defaults.circle, 'thetaStart')
     .min(0)
     .max(Math.PI * 2)
     .name('Theta start')
     .onFinishChange(update(mesh));
 
   folder
-    .add(sceneData.geometry.circle, 'thetaLength')
+    .add(geometry.defaults.circle, 'thetaLength')
     .min(0)
     .max(Math.PI * 2)
     .setValue(Math.PI * 2)

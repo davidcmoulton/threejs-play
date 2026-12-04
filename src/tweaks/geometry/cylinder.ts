@@ -1,6 +1,5 @@
 import { type GUI } from 'lil-gui';
 
-import { sceneData } from '../../data';
 import * as geometry from '../../geometry';
 import { type TweakableMesh } from '../mesh';
 
@@ -15,7 +14,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
   folder.hide();
 
   folder
-    .add(sceneData.geometry.cylinder, 'radiusTop')
+    .add(geometry.defaults.cylinder, 'radiusTop')
     .min(0)
     .max(30)
     .step(0.01)
@@ -24,7 +23,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .onFinishChange(update(mesh));
 
   folder
-    .add(sceneData.geometry.cylinder, 'radiusBottom')
+    .add(geometry.defaults.cylinder, 'radiusBottom')
     .min(0)
     .max(30)
     .step(0.01)
@@ -33,7 +32,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .onFinishChange(update(mesh));
 
   folder
-    .add(sceneData.geometry.cylinder, 'height')
+    .add(geometry.defaults.cylinder, 'height')
     .min(1)
     .max(50)
     .step(0.001)
@@ -42,7 +41,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .onFinishChange(update(mesh));
 
   folder
-    .add(sceneData.geometry.cylinder, 'radialSegments')
+    .add(geometry.defaults.cylinder, 'radialSegments')
     .min(3)
     .max(64)
     .step(1)
@@ -51,7 +50,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .onFinishChange(update(mesh));
 
   folder
-    .add(sceneData.geometry.cylinder, 'heightSegments')
+    .add(geometry.defaults.cylinder, 'heightSegments')
     .min(1)
     .max(64)
     .step(1)
@@ -60,12 +59,12 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .onFinishChange(update(mesh));
 
   folder
-    .add(sceneData.geometry.cylinder, 'openEnded')
+    .add(geometry.defaults.cylinder, 'openEnded')
     .name('Open ended')
     .onFinishChange(update(mesh));
 
   folder
-    .add(sceneData.geometry.cylinder, 'thetaStart')
+    .add(geometry.defaults.cylinder, 'thetaStart')
     .min(0)
     .max(Math.PI * 2)
     .setValue(0)
@@ -73,7 +72,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .onFinishChange(update(mesh));
 
   folder
-    .add(sceneData.geometry.cylinder, 'thetaLength')
+    .add(geometry.defaults.cylinder, 'thetaLength')
     .min(0)
     .max(Math.PI * 2)
     .setValue(Math.PI * 2)

@@ -1,101 +1,92 @@
 import * as THREE from 'three';
 
-import { sceneData } from '../data';
+import { defaults } from './defaults';
 import { type SupportedGeometry } from './supported';
 
 const createBoxGeometry = () => {
   return new THREE.BoxGeometry(
-    sceneData.geometry.box.width,
-    sceneData.geometry.box.height,
-    sceneData.geometry.box.depth,
-    sceneData.geometry.box.subdivisions.x,
-    sceneData.geometry.box.subdivisions.y,
-    sceneData.geometry.box.subdivisions.z,
+    defaults.box.width,
+    defaults.box.height,
+    defaults.box.depth,
+    defaults.box.subdivisions.x,
+    defaults.box.subdivisions.y,
+    defaults.box.subdivisions.z,
   );
 };
 
 const createCapsuleGeometry = () => {
   return new THREE.CapsuleGeometry(
-    sceneData.geometry.capsule.radius,
-    sceneData.geometry.capsule.height,
-    sceneData.geometry.capsule.capSegments,
-    sceneData.geometry.capsule.radialSegments,
-    sceneData.geometry.capsule.heightSegments,
+    defaults.capsule.radius,
+    defaults.capsule.height,
+    defaults.capsule.capSegments,
+    defaults.capsule.radialSegments,
+    defaults.capsule.heightSegments,
   );
 };
 
 const createCircleGeometry = () => {
   return new THREE.CircleGeometry(
-    sceneData.geometry.circle.radius,
-    sceneData.geometry.circle.segments,
-    sceneData.geometry.circle.thetaStart,
-    sceneData.geometry.circle.thetaLength,
+    defaults.circle.radius,
+    defaults.circle.segments,
+    defaults.circle.thetaStart,
+    defaults.circle.thetaLength,
   );
 };
 
 const createConeGeometry = () => {
   return new THREE.ConeGeometry(
-    sceneData.geometry.cone.radius,
-    sceneData.geometry.cone.height,
-    sceneData.geometry.cone.radialSegments,
-    sceneData.geometry.cone.heightSegments,
-    sceneData.geometry.cone.openEnded,
-    sceneData.geometry.cone.thetaStart,
-    sceneData.geometry.cone.thetaLength,
+    defaults.cone.radius,
+    defaults.cone.height,
+    defaults.cone.radialSegments,
+    defaults.cone.heightSegments,
+    defaults.cone.openEnded,
+    defaults.cone.thetaStart,
+    defaults.cone.thetaLength,
   );
 };
 
 const createCylinderGeometry = () => {
   return new THREE.CylinderGeometry(
-    sceneData.geometry.cylinder.radiusTop,
-    sceneData.geometry.cylinder.radiusBottom,
-    sceneData.geometry.cylinder.height,
-    sceneData.geometry.cylinder.radialSegments,
-    sceneData.geometry.cylinder.heightSegments,
-    sceneData.geometry.cylinder.openEnded,
-    sceneData.geometry.cylinder.thetaStart,
-    sceneData.geometry.cylinder.thetaLength,
+    defaults.cylinder.radiusTop,
+    defaults.cylinder.radiusBottom,
+    defaults.cylinder.height,
+    defaults.cylinder.radialSegments,
+    defaults.cylinder.heightSegments,
+    defaults.cylinder.openEnded,
+    defaults.cylinder.thetaStart,
+    defaults.cylinder.thetaLength,
   );
 };
 
 const createDodecahedronGeometry = () => {
-  return new THREE.DodecahedronGeometry(
-    sceneData.geometry.dodecahedron.radius,
-    sceneData.geometry.dodecahedron.detail,
-  );
+  return new THREE.DodecahedronGeometry(defaults.dodecahedron.radius, defaults.dodecahedron.detail);
 };
 
 const createIcosahedronGeometry = () => {
-  return new THREE.IcosahedronGeometry(
-    sceneData.geometry.icosahedron.radius,
-    sceneData.geometry.icosahedron.detail,
-  );
+  return new THREE.IcosahedronGeometry(defaults.icosahedron.radius, defaults.icosahedron.detail);
 };
 
 const createOctahedronGeometry = () => {
-  return new THREE.OctahedronGeometry(
-    sceneData.geometry.octahedron.radius,
-    sceneData.geometry.octahedron.detail,
-  );
+  return new THREE.OctahedronGeometry(defaults.octahedron.radius, defaults.octahedron.detail);
 };
 
 const createPlaneGeometry = () => {
   return new THREE.PlaneGeometry(
-    sceneData.geometry.plane.width,
-    sceneData.geometry.plane.height,
-    sceneData.geometry.plane.widthSegments,
-    sceneData.geometry.plane.heightSegments,
+    defaults.plane.width,
+    defaults.plane.height,
+    defaults.plane.widthSegments,
+    defaults.plane.heightSegments,
   );
 };
 
 const createRingGeometry = () => {
   return new THREE.RingGeometry(
-    sceneData.geometry.ring.innerRadius,
-    sceneData.geometry.ring.outerRadius,
-    sceneData.geometry.ring.thetaSegments,
-    sceneData.geometry.ring.phiSegments,
-    sceneData.geometry.ring.thetaStart,
-    sceneData.geometry.ring.thetaLength,
+    defaults.ring.innerRadius,
+    defaults.ring.outerRadius,
+    defaults.ring.thetaSegments,
+    defaults.ring.phiSegments,
+    defaults.ring.thetaStart,
+    defaults.ring.thetaLength,
   );
 };
 

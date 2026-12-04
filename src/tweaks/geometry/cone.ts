@@ -1,6 +1,5 @@
 import { type GUI } from 'lil-gui';
 
-import { sceneData } from '../../data';
 import * as geometry from '../../geometry';
 import { type TweakableMesh } from '../mesh';
 
@@ -15,7 +14,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
   folder.hide();
 
   folder
-    .add(sceneData.geometry.cone, 'radius')
+    .add(geometry.defaults.cone, 'radius')
     .min(0.1)
     .max(10)
     .step(0.01)
@@ -24,7 +23,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .onFinishChange(update(mesh));
 
   folder
-    .add(sceneData.geometry.cone, 'height')
+    .add(geometry.defaults.cone, 'height')
     .min(0.1)
     .max(100)
     .step(0.01)
@@ -32,7 +31,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .onFinishChange(update(mesh));
 
   folder
-    .add(sceneData.geometry.cone, 'radialSegments')
+    .add(geometry.defaults.cone, 'radialSegments')
     .min(3)
     .max(500)
     .step(1)
@@ -40,24 +39,24 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .onFinishChange(update(mesh));
 
   folder
-    .add(sceneData.geometry.cone, 'heightSegments')
+    .add(geometry.defaults.cone, 'heightSegments')
     .min(1)
     .max(500)
     .step(1)
     .name('Height segments')
     .onFinishChange(update(mesh));
 
-  folder.add(sceneData.geometry.cone, 'openEnded').name('Open ended').onFinishChange(update(mesh));
+  folder.add(geometry.defaults.cone, 'openEnded').name('Open ended').onFinishChange(update(mesh));
 
   folder
-    .add(sceneData.geometry.cone, 'thetaStart')
+    .add(geometry.defaults.cone, 'thetaStart')
     .min(0)
     .max(Math.PI * 2)
     .name('Theta start')
     .onFinishChange(update(mesh));
 
   folder
-    .add(sceneData.geometry.cone, 'thetaLength')
+    .add(geometry.defaults.cone, 'thetaLength')
     .min(0)
     .max(Math.PI * 2)
     .setValue(Math.PI * 2)

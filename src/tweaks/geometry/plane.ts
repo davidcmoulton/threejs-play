@@ -1,6 +1,5 @@
 import { type Controller, type GUI } from 'lil-gui';
 
-import { sceneData } from '../../data';
 import * as geometry from '../../geometry';
 import { type TweakableMesh } from '../mesh';
 import { type Aeroplane } from './easter-eggs/aeroplane';
@@ -32,14 +31,14 @@ export const build = (mesh: TweakableMesh, aeroplane: Aeroplane, parentFolder: G
 
   const planeControllers: Controller[] = [
     folder
-      .add(sceneData.geometry.plane, 'width')
+      .add(geometry.defaults.plane, 'width')
       .min(1)
       .max(20)
       .step(1)
       .onFinishChange(update(mesh)),
 
     folder
-      .add(sceneData.geometry.plane, 'height')
+      .add(geometry.defaults.plane, 'height')
       .min(1)
       .max(20)
       .step(1)
@@ -47,7 +46,7 @@ export const build = (mesh: TweakableMesh, aeroplane: Aeroplane, parentFolder: G
       .onFinishChange(update(mesh)),
 
     folder
-      .add(sceneData.geometry.plane, 'widthSegments')
+      .add(geometry.defaults.plane, 'widthSegments')
       .min(1)
       .max(20)
       .step(1)
@@ -55,7 +54,7 @@ export const build = (mesh: TweakableMesh, aeroplane: Aeroplane, parentFolder: G
       .onFinishChange(update(mesh)),
 
     folder
-      .add(sceneData.geometry.plane, 'heightSegments')
+      .add(geometry.defaults.plane, 'heightSegments')
       .min(1)
       .max(20)
       .step(1)

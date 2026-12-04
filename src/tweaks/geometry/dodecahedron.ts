@@ -1,6 +1,5 @@
 import { type GUI } from 'lil-gui';
 
-import { sceneData } from '../../data';
 import * as geometry from '../../geometry';
 import { type TweakableMesh } from '../mesh';
 
@@ -15,7 +14,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
   folder.hide();
 
   folder
-    .add(sceneData.geometry.dodecahedron, 'radius')
+    .add(geometry.defaults.dodecahedron, 'radius')
     .min(0)
     .max(30)
     .step(0.01)
@@ -24,7 +23,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .onFinishChange(update(mesh));
 
   folder
-    .add(sceneData.geometry.dodecahedron, 'detail')
+    .add(geometry.defaults.dodecahedron, 'detail')
     .min(0)
     .max(30)
     .step(1)
