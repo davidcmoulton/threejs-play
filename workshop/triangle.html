@@ -66,6 +66,13 @@
       );
 
       scene.add(mesh);
+
+      // const backFaces = new THREE.Mesh(
+      //   geometry,
+      //   new THREE.MeshBasicMaterial({ color: '#ff0000', side: THREE.BackSide, wireframe: false }),
+      // );
+      // scene.add(backFaces);
+
       scene.add(new THREE.AxesHelper(1.5));
 
       const makeAxisLabel = (text, x, y, z) => {
