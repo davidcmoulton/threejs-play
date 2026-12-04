@@ -14,7 +14,6 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .min(1)
     .max(20)
     .step(1)
-    .listen()
     .name('Width segments')
     .onFinishChange(update('box', mesh));
 
@@ -23,7 +22,6 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .min(1)
     .max(20)
     .step(1)
-    .listen()
     .name('Height segments')
     .onFinishChange(update('box', mesh));
 
@@ -32,7 +30,6 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .min(1)
     .max(20)
     .step(1)
-    .listen()
     .name('Depth segments')
     .onFinishChange(update('box', mesh));
 
