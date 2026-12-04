@@ -66,7 +66,7 @@ const toggleFullScreenFor = (element: HTMLElement) => () => {
 
 const scene = new THREE.Scene();
 
-const currentGeometry = geometry.create(geometry.current);
+const currentGeometry = geometry.create(geometry.selection.current);
 const material = new THREE.MeshNormalMaterial({ flatShading: true, wireframe: true });
 const mesh = new THREE.Mesh(currentGeometry, material);
 scene.add(mesh);

@@ -19,15 +19,15 @@ const changeGeometry =
   (mesh: TweakableMesh, geometryFolders: folders.GeometryFolders, refreshPlane: planeGui.Refresh) =>
   () => {
     mesh.geometry.dispose();
-    mesh.geometry = geometry.create(geometry.current);
-    folders.onlyExpandForCurrentGeometry(geometry.current, geometryFolders);
-    refreshPlane(geometry.current);
+    mesh.geometry = geometry.create(geometry.selection.current);
+    folders.onlyExpandForCurrentGeometry(geometry.selection.current, geometryFolders);
+    refreshPlane(geometry.selection.current);
   };
 
 export const build = (mesh: TweakableMesh, aeroplane: Aeroplane, tweaksGui: GUI) => {
   const geometriesFolder = tweaksGui.addFolder('GEOMETRIES');
   const currentGeometryController = geometriesFolder
-    .add(geometry, 'current', geometry.supportedGeometries)
+    .add(geometry.selection, 'current', geometry.supportedGeometries)
     .name('Current geometry');
 
   const plane = planeGui.build(mesh, aeroplane, geometriesFolder);
@@ -46,5 +46,5 @@ export const build = (mesh: TweakableMesh, aeroplane: Aeroplane, tweaksGui: GUI)
   };
 
   currentGeometryController.onChange(changeGeometry(mesh, geometryFolders, plane.refresh));
-  folders.onlyExpandForCurrentGeometry(geometry.current, geometryFolders);
+  folders.onlyExpandForCurrentGeometry(geometry.selection.current, geometryFolders);
 };
