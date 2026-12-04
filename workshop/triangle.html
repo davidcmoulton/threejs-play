@@ -53,7 +53,7 @@
       const geometry = new THREE.BufferGeometry();
       geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
 
-      const material = new THREE.MeshBasicMaterial({ color: '#ffcc00', wireframe: false });
+      const material = new THREE.MeshNormalMaterial({ flatShading: true });
       const mesh = new THREE.Mesh(geometry, material);
 
       const scene = new THREE.Scene();
