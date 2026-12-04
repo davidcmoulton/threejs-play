@@ -83,9 +83,6 @@ type Ring = {
 
 export type SceneData = {
   sizes: Sizes;
-  colours: {
-    cube: string;
-  };
   geometry: {
     box: Box;
     capsule: Capsule;
@@ -104,9 +101,6 @@ export const sceneData: SceneData = {
   sizes: {
     width: window.innerWidth,
     height: window.innerHeight,
-  },
-  colours: {
-    cube: '#54ff44',
   },
   geometry: {
     box: {

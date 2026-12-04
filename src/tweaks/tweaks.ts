@@ -1,6 +1,5 @@
 import { GUI } from 'lil-gui';
 
-import { sceneData } from '../data';
 import * as geometryGui from './geometry/';
 import { type Aeroplane } from './geometry/easter-eggs/aeroplane';
 import { type TweakableMesh } from './mesh';
@@ -22,12 +21,6 @@ export const buildTweaksGui = (
     }
   };
   window.addEventListener('keydown', toggleTweaksGuiVisibilityOnHPress);
-
-  const updateColor = () => {
-    mesh.material.color.set(sceneData.colours.cube);
-    aeroplane.bodyMaterial.color.set(sceneData.colours.cube);
-  };
-  tweaksGui.addColor(sceneData.colours, 'cube').onChange(updateColor).name('Colour');
 
   tweaksGui
     .add(mesh.material, 'wireframe')
