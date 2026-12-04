@@ -44,9 +44,10 @@ const animate = (
   aeroplane: Aeroplane,
 ) => {
   const timer = new THREE.Timer();
+  timer.connect(document);
 
-  const tick = () => {
-    timer.update();
+  const tick = (timestamp: DOMHighResTimeStamp) => {
+    timer.update(timestamp);
     aeroplane.update(timer.getDelta());
     controls.update();
     renderer.render(scene, camera);
