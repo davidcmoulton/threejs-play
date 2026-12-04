@@ -118,7 +118,7 @@
       renderer.setAnimationLoop(() => {
         controls.update();
         renderer.render(scene, camera);
-        info.textContent = `vertices: ${positions.length / 3};  triangles sent to GPU: ${renderer.info.render.triangles}`;
+        info.textContent = `vertices: ${positions.length / 3};  triangles sent to GPU (includes axis labels): ${renderer.info.render.triangles}`;
       });
     </script>
   </body>
