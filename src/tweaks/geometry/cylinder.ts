@@ -53,10 +53,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .name('Height segments')
     .onFinishChange(update(mesh));
 
-  folder
-    .add(geometry.data.cylinder, 'openEnded')
-    .name('Open ended')
-    .onFinishChange(update(mesh));
+  folder.add(geometry.data.cylinder, 'openEnded').name('Open ended').onFinishChange(update(mesh));
 
   folder
     .add(geometry.data.cylinder, 'thetaStart')

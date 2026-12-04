@@ -30,12 +30,7 @@ export const build = (mesh: TweakableMesh, aeroplane: Aeroplane, parentFolder: G
   folder.hide();
 
   const planeControllers: Controller[] = [
-    folder
-      .add(geometry.data.plane, 'width')
-      .min(1)
-      .max(20)
-      .step(1)
-      .onFinishChange(update(mesh)),
+    folder.add(geometry.data.plane, 'width').min(1).max(20).step(1).onFinishChange(update(mesh)),
 
     folder
       .add(geometry.data.plane, 'height')
