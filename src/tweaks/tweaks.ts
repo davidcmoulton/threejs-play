@@ -16,7 +16,10 @@ export const buildTweaksGui = (
   });
 
   const toggleTweaksGuiVisibilityOnHPress = (e: KeyboardEvent) => {
-    if (e.key === 'h') {
+    if (e.target instanceof HTMLInputElement) {
+      return;
+    }
+    if (e.key.toLowerCase() === 'h') {
       tweaksGui.show(tweaksGui._hidden);
     }
   };
