@@ -26,14 +26,15 @@ const getAspect = (sizes: Sizes) => {
   return sizes.width / sizes.height;
 };
 
-const fitToViewport = (camera: THREE.PerspectiveCamera, renderer: THREE.WebGLRenderer, sizes: Sizes) => () => {
-  sizes.width = window.innerWidth;
-  sizes.height = window.innerHeight;
+const fitToViewport =
+  (camera: THREE.PerspectiveCamera, renderer: THREE.WebGLRenderer, sizes: Sizes) => () => {
+    sizes.width = window.innerWidth;
+    sizes.height = window.innerHeight;
 
-  camera.aspect = getAspect(sizes);
-  camera.updateProjectionMatrix();
-  renderToSize(renderer, sizes);
-};
+    camera.aspect = getAspect(sizes);
+    camera.updateProjectionMatrix();
+    renderToSize(renderer, sizes);
+  };
 
 const animate = (
   renderer: THREE.WebGLRenderer,
