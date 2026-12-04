@@ -18,7 +18,6 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .min(0)
     .max(30)
     .step(0.01)
-    .setValue(0.5)
     .name('Radius')
     .onFinishChange(update(mesh));
 
@@ -27,7 +26,6 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .min(0)
     .max(30)
     .step(1)
-    .setValue(0)
     .name('Detail')
     .onFinishChange(update(mesh));
 

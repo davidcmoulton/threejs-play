@@ -108,13 +108,13 @@ export const data: Data = {
     heightSegments: 1,
   },
   circle: {
-    radius: 1,
+    radius: 0.5,
     segments: 32,
     thetaStart: 0,
     thetaLength: Math.PI * 2,
   },
   cone: {
-    radius: 1,
+    radius: 0.5,
     height: 1,
     radialSegments: 32,
     heightSegments: 1,
@@ -125,23 +125,23 @@ export const data: Data = {
   cylinder: {
     radiusTop: 1,
     radiusBottom: 1,
-    height: 1,
-    radialSegments: 32,
+    height: 2,
+    radialSegments: 8,
     heightSegments: 1,
     openEnded: false,
     thetaStart: 0,
     thetaLength: Math.PI * 2,
   },
   dodecahedron: {
-    radius: 1,
+    radius: 0.5,
     detail: 0,
   },
   icosahedron: {
-    radius: 1,
+    radius: 0.5,
     detail: 0,
   },
   octahedron: {
-    radius: 1,
+    radius: 0.5,
     detail: 0,
   },
   plane: {
@@ -151,8 +151,8 @@ export const data: Data = {
     widthSegments: 1,
   },
   ring: {
-    innerRadius: 0.5,
-    outerRadius: 1,
+    innerRadius: 1,
+    outerRadius: 2,
     thetaSegments: 32,
     phiSegments: 1,
     thetaStart: 0,

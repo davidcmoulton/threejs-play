@@ -18,7 +18,6 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .min(0)
     .max(30)
     .step(0.01)
-    .setValue(1)
     .name('Radius top')
     .onFinishChange(update(mesh));
 
@@ -27,7 +26,6 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .min(0)
     .max(30)
     .step(0.01)
-    .setValue(1)
     .name('Radius bottom')
     .onFinishChange(update(mesh));
 
@@ -36,7 +34,6 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .min(1)
     .max(50)
     .step(0.001)
-    .setValue(2)
     .name('Height')
     .onFinishChange(update(mesh));
 
@@ -45,7 +42,6 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .min(3)
     .max(64)
     .step(1)
-    .setValue(8)
     .name('Radial segments')
     .onFinishChange(update(mesh));
 
@@ -54,7 +50,6 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .min(1)
     .max(64)
     .step(1)
-    .setValue(1)
     .name('Height segments')
     .onFinishChange(update(mesh));
 
@@ -67,7 +62,6 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .add(geometry.data.cylinder, 'thetaStart')
     .min(0)
     .max(Math.PI * 2)
-    .setValue(0)
     .name('Theta start')
     .onFinishChange(update(mesh));
 
@@ -75,7 +69,6 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .add(geometry.data.cylinder, 'thetaLength')
     .min(0)
     .max(Math.PI * 2)
-    .setValue(Math.PI * 2)
     .name('Theta length')
     .onFinishChange(update(mesh));
 

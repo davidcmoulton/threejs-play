@@ -18,7 +18,6 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .min(0.1)
     .max(10)
     .step(0.01)
-    .setValue(0.5)
     .name('Radius')
     .onFinishChange(update(mesh));
 
@@ -41,7 +40,6 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .add(geometry.data.circle, 'thetaLength')
     .min(0)
     .max(Math.PI * 2)
-    .setValue(Math.PI * 2)
     .name('Theta length')
     .onFinishChange(update(mesh));
 
