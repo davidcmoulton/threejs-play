@@ -16,40 +16,33 @@ const getSizes = (): Sizes => ({
   height: window.innerHeight,
 });
 
-type RenderEssentials = {
-  renderer: THREE.WebGLRenderer;
-  scene: THREE.Scene;
-  camera: THREE.PerspectiveCamera;
-};
-
-const renderToSize = (renderEssentials: RenderEssentials, sizes: Sizes) => {
-  const { renderer, scene, camera } = renderEssentials;
+const renderToSize = (renderer: THREE.WebGLRenderer, sizes: Sizes) => {
   const { width, height } = sizes;
   renderer.setSize(width, height);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.render(scene, camera);
 };
 
 const getAspect = (sizes: Sizes) => {
   return sizes.width / sizes.height;
 };
 
-const fitToViewport = (renderEssentials: RenderEssentials, sizes: Sizes) => () => {
+const fitToViewport = (camera: THREE.PerspectiveCamera, renderer: THREE.WebGLRenderer, sizes: Sizes) => () => {
   sizes.width = window.innerWidth;
   sizes.height = window.innerHeight;
 
-  renderEssentials.camera.aspect = getAspect(sizes);
-  renderEssentials.camera.updateProjectionMatrix();
-  renderToSize(renderEssentials, sizes);
+  camera.aspect = getAspect(sizes);
+  camera.updateProjectionMatrix();
+  renderToSize(renderer, sizes);
 };
 
 const animate = (
-  renderEssentials: RenderEssentials,
+  renderer: THREE.WebGLRenderer,
+  scene: THREE.Scene,
+  camera: THREE.PerspectiveCamera,
   controls: OrbitControls<THREE.PerspectiveCamera>,
   aeroplane: Aeroplane,
 ) => {
   const timer = new THREE.Timer();
-  const { renderer, scene, camera } = renderEssentials;
 
   const tick = () => {
     timer.update();
@@ -88,14 +81,14 @@ scene.add(camera);
 const dom = buildDom();
 
 const renderer = new THREE.WebGLRenderer({ canvas: dom.canvas, antialias: true });
-renderToSize({ renderer, scene, camera }, getSizes());
+renderToSize(renderer, getSizes());
 
 const controls = new OrbitControls(camera, dom.canvas);
 controls.enableDamping = true;
 
-animate({ renderer, scene, camera }, controls, aeroplane);
+animate(renderer, scene, camera, controls, aeroplane);
 
-window.addEventListener('resize', fitToViewport({ renderer, scene, camera }, getSizes()));
+window.addEventListener('resize', fitToViewport(camera, renderer, getSizes()));
 dom.canvas.addEventListener('dblclick', toggleFullScreenFor(dom.wrapper));
 
 buildTweaksGui(dom.wrapper, mesh, aeroplane);
