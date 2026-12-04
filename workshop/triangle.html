@@ -58,6 +58,37 @@
       scene.add(mesh);
       scene.add(new THREE.AxesHelper(1.5));
 
+      const makeAxisLabel = (text, x, y, z) => {
+        const labelCanvas = document.createElement('canvas');
+        labelCanvas.width = 128;
+        labelCanvas.height = 128;
+        const context = labelCanvas.getContext('2d');
+        context.font = 'bold 96px ui-monospace, monospace';
+        context.textAlign = 'center';
+        context.textBaseline = 'middle';
+        context.lineWidth = 12;
+        context.strokeStyle = '#000';
+        context.strokeText(text, 64, 64);
+        context.fillStyle = '#fff';
+        context.fillText(text, 64, 64);
+
+        const texture = new THREE.CanvasTexture(labelCanvas);
+        texture.colorSpace = THREE.SRGBColorSpace;
+        const label = new THREE.Sprite(
+          new THREE.SpriteMaterial({ map: texture, depthTest: false }),
+        );
+        label.position.set(x, y, z);
+        label.scale.setScalar(0.125);
+        label.renderOrder = 1;
+        return label;
+      };
+
+      scene.add(
+        makeAxisLabel('x', 1.6, 0, 0),
+        makeAxisLabel('y', 0, 1.6, 0),
+        makeAxisLabel('z', 0, 0, 1.6),
+      );
+
       const camera = new THREE.PerspectiveCamera(
         75,
         window.innerWidth / window.innerHeight,
