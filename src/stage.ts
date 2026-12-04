@@ -5,6 +5,7 @@ import { sceneData, type Sizes } from './data';
 import { buildDom } from './dom';
 import * as geometry from './geometry';
 import { buildTweaksGui } from './tweaks/';
+import { type Aeroplane, create as createAeroplane } from './tweaks/geometry/easter-eggs/aeroplane';
 
 type RenderEssentials = {
   renderer: THREE.WebGLRenderer;
@@ -36,13 +37,14 @@ const fitToViewport = (renderEssentials: RenderEssentials, sizes: Sizes) => () =
 const animate = (
   renderEssentials: RenderEssentials,
   controls: OrbitControls<THREE.PerspectiveCamera>,
+  aeroplane: Aeroplane,
 ) => {
   const timer = new THREE.Timer();
   const { renderer, scene, camera } = renderEssentials;
 
   const tick = () => {
-    // timer not used yet. Keeping this here as an aide-memoire.
     timer.update();
+    aeroplane.update(timer.getDelta());
     controls.update();
     renderer.render(scene, camera);
   };
@@ -65,6 +67,10 @@ const material = new THREE.MeshBasicMaterial({ color: sceneData.colours.cube, wi
 const mesh = new THREE.Mesh(boxGeometry, material);
 scene.add(mesh);
 
+const aeroplane = createAeroplane();
+mesh.add(aeroplane.object);
+scene.add(...aeroplane.lights);
+
 const camera = new THREE.PerspectiveCamera(75, getAspect(sceneData.sizes), 0.1, 100);
 camera.position.set(0, 0, 3);
 // strictly speaking only needed when objects are added to the camera, but this is where you'd do it.
@@ -78,9 +84,9 @@ renderToSize({ renderer, scene, camera }, sceneData.sizes);
 const controls = new OrbitControls(camera, dom.canvas);
 controls.enableDamping = true;
 
-animate({ renderer, scene, camera }, controls);
+animate({ renderer, scene, camera }, controls, aeroplane);
 
 window.addEventListener('resize', fitToViewport({ renderer, scene, camera }, sceneData.sizes));
 dom.canvas.addEventListener('dblclick', toggleFullScreenFor(dom.canvas));
 
-buildTweaksGui(dom.wrapper, mesh);
+buildTweaksGui(dom.wrapper, mesh, aeroplane);

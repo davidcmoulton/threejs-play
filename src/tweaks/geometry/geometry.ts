@@ -8,6 +8,7 @@ import * as circleGui from './circle';
 import * as coneGui from './cone';
 import * as cylinderGui from './cylinder';
 import * as dodecahedronGui from './dodecahedron';
+import { type Aeroplane } from './easter-eggs/aeroplane';
 import * as folders from './folders';
 import * as icosahedronGui from './icosahedron';
 import * as octahedronGui from './octahedron';
@@ -29,17 +30,22 @@ const data: Data = {
   },
 };
 
-const changeGeometry = (mesh: TweakableMesh, geometryFolders: folders.GeometryFolders) => () => {
-  mesh.geometry.dispose();
-  mesh.geometry = geometry.create(data.geometries.current);
-  folders.onlyExpandForCurrentGeometry(data.geometries.current, geometryFolders);
-};
+const changeGeometry =
+  (mesh: TweakableMesh, geometryFolders: folders.GeometryFolders, refreshPlane: planeGui.Refresh) =>
+  () => {
+    mesh.geometry.dispose();
+    mesh.geometry = geometry.create(data.geometries.current);
+    folders.onlyExpandForCurrentGeometry(data.geometries.current, geometryFolders);
+    refreshPlane(data.geometries.current);
+  };
 
-export const build = (mesh: TweakableMesh, tweaksGui: GUI) => {
+export const build = (mesh: TweakableMesh, aeroplane: Aeroplane, tweaksGui: GUI) => {
   const geometriesFolder = tweaksGui.addFolder('GEOMETRIES');
   const currentGeometryController = geometriesFolder
     .add(data.geometries, 'current', data.geometries.supported)
     .name('Current geometry');
+
+  const plane = planeGui.build(mesh, aeroplane, geometriesFolder);
 
   const geometryFolders: folders.GeometryFolders = {
     box: boxGui.build(mesh, geometriesFolder),
@@ -50,10 +56,10 @@ export const build = (mesh: TweakableMesh, tweaksGui: GUI) => {
     dodecahedron: dodecahedronGui.build(mesh, geometriesFolder),
     icosahedron: icosahedronGui.build(mesh, geometriesFolder),
     octahedron: octahedronGui.build(mesh, geometriesFolder),
-    plane: planeGui.build(mesh, geometriesFolder),
+    plane: plane.folder,
     ring: ringGui.build(mesh, geometriesFolder),
   };
 
-  currentGeometryController.onChange(changeGeometry(mesh, geometryFolders));
+  currentGeometryController.onChange(changeGeometry(mesh, geometryFolders, plane.refresh));
   folders.onlyExpandForCurrentGeometry(data.geometries.current, geometryFolders);
 };
