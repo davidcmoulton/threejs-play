@@ -14,7 +14,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
   folder.hide();
 
   folder
-    .add(geometry.defaults.dodecahedron, 'radius')
+    .add(geometry.data.dodecahedron, 'radius')
     .min(0)
     .max(30)
     .step(0.01)
@@ -23,7 +23,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .onFinishChange(update(mesh));
 
   folder
-    .add(geometry.defaults.dodecahedron, 'detail')
+    .add(geometry.data.dodecahedron, 'detail')
     .min(0)
     .max(30)
     .step(1)

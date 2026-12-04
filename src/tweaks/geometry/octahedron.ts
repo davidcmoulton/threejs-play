@@ -14,7 +14,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
   folder.hide();
 
   folder
-    .add(geometry.defaults.octahedron, 'radius')
+    .add(geometry.data.octahedron, 'radius')
     .min(0)
     .max(30)
     .step(0.01)
@@ -23,7 +23,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .onFinishChange(update(mesh));
 
   folder
-    .add(geometry.defaults.octahedron, 'detail')
+    .add(geometry.data.octahedron, 'detail')
     .min(0)
     .max(30)
     .step(1)

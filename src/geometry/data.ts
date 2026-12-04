@@ -76,7 +76,7 @@ type Ring = {
   thetaLength: number;
 };
 
-export type SceneData = {
+type Data = {
   box: Box;
   capsule: Capsule;
   circle: Circle;
@@ -89,7 +89,7 @@ export type SceneData = {
   ring: Ring;
 };
 
-export const defaults: SceneData = {
+export const data: Data = {
   box: {
     width: 1,
     height: 1,

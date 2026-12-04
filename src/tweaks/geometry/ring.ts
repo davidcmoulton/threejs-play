@@ -14,7 +14,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
   folder.hide();
 
   folder
-    .add(geometry.defaults.ring, 'innerRadius')
+    .add(geometry.data.ring, 'innerRadius')
     .min(0)
     .max(30)
     .setValue(1)
@@ -22,7 +22,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .onFinishChange(update(mesh));
 
   folder
-    .add(geometry.defaults.ring, 'outerRadius')
+    .add(geometry.data.ring, 'outerRadius')
     .min(0)
     .max(30)
     .setValue(2)
@@ -30,7 +30,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .onFinishChange(update(mesh));
 
   folder
-    .add(geometry.defaults.ring, 'thetaSegments')
+    .add(geometry.data.ring, 'thetaSegments')
     .min(3)
     .max(100)
     .setValue(32)
@@ -38,7 +38,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .onFinishChange(update(mesh));
 
   folder
-    .add(geometry.defaults.ring, 'phiSegments')
+    .add(geometry.data.ring, 'phiSegments')
     .min(1)
     .max(10)
     .setValue(1)
@@ -46,14 +46,14 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .onFinishChange(update(mesh));
 
   folder
-    .add(geometry.defaults.ring, 'thetaStart')
+    .add(geometry.data.ring, 'thetaStart')
     .min(0)
     .max(Math.PI * 2)
     .name('Theta start')
     .onFinishChange(update(mesh));
 
   folder
-    .add(geometry.defaults.ring, 'thetaLength')
+    .add(geometry.data.ring, 'thetaLength')
     .min(0)
     .max(Math.PI * 2)
     .setValue(Math.PI * 2)

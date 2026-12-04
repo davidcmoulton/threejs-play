@@ -8,7 +8,7 @@ type Data = {
 };
 
 const data: Data = {
-  subdivisions: geometry.defaults.box.subdivisions.x,
+  subdivisions: geometry.data.box.subdivisions.x,
 };
 
 const updateBoxSubdivisions = (mesh: TweakableMesh) => () => {
@@ -17,9 +17,9 @@ const updateBoxSubdivisions = (mesh: TweakableMesh) => () => {
 };
 
 const updateAllBoxSubdivisions = (mesh: TweakableMesh) => () => {
-  geometry.defaults.box.subdivisions.x = data.subdivisions;
-  geometry.defaults.box.subdivisions.y = data.subdivisions;
-  geometry.defaults.box.subdivisions.z = data.subdivisions;
+  geometry.data.box.subdivisions.x = data.subdivisions;
+  geometry.data.box.subdivisions.y = data.subdivisions;
+  geometry.data.box.subdivisions.z = data.subdivisions;
   updateBoxSubdivisions(mesh)();
 };
 
@@ -29,7 +29,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
   folder.hide();
 
   folder
-    .add(geometry.defaults.box.subdivisions, 'x')
+    .add(geometry.data.box.subdivisions, 'x')
     .min(1)
     .max(20)
     .step(1)
@@ -38,7 +38,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .onFinishChange(updateBoxSubdivisions(mesh));
 
   folder
-    .add(geometry.defaults.box.subdivisions, 'y')
+    .add(geometry.data.box.subdivisions, 'y')
     .min(1)
     .max(20)
     .step(1)
@@ -47,7 +47,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .onFinishChange(updateBoxSubdivisions(mesh));
 
   folder
-    .add(geometry.defaults.box.subdivisions, 'z')
+    .add(geometry.data.box.subdivisions, 'z')
     .min(1)
     .max(20)
     .step(1)

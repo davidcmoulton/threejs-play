@@ -14,7 +14,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
   folder.hide();
 
   folder
-    .add(geometry.defaults.cone, 'radius')
+    .add(geometry.data.cone, 'radius')
     .min(0.1)
     .max(10)
     .step(0.01)
@@ -23,7 +23,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .onFinishChange(update(mesh));
 
   folder
-    .add(geometry.defaults.cone, 'height')
+    .add(geometry.data.cone, 'height')
     .min(0.1)
     .max(100)
     .step(0.01)
@@ -31,7 +31,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .onFinishChange(update(mesh));
 
   folder
-    .add(geometry.defaults.cone, 'radialSegments')
+    .add(geometry.data.cone, 'radialSegments')
     .min(3)
     .max(500)
     .step(1)
@@ -39,24 +39,24 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .onFinishChange(update(mesh));
 
   folder
-    .add(geometry.defaults.cone, 'heightSegments')
+    .add(geometry.data.cone, 'heightSegments')
     .min(1)
     .max(500)
     .step(1)
     .name('Height segments')
     .onFinishChange(update(mesh));
 
-  folder.add(geometry.defaults.cone, 'openEnded').name('Open ended').onFinishChange(update(mesh));
+  folder.add(geometry.data.cone, 'openEnded').name('Open ended').onFinishChange(update(mesh));
 
   folder
-    .add(geometry.defaults.cone, 'thetaStart')
+    .add(geometry.data.cone, 'thetaStart')
     .min(0)
     .max(Math.PI * 2)
     .name('Theta start')
     .onFinishChange(update(mesh));
 
   folder
-    .add(geometry.defaults.cone, 'thetaLength')
+    .add(geometry.data.cone, 'thetaLength')
     .min(0)
     .max(Math.PI * 2)
     .setValue(Math.PI * 2)

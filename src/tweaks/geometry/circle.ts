@@ -14,7 +14,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
   folder.hide();
 
   folder
-    .add(geometry.defaults.circle, 'radius')
+    .add(geometry.data.circle, 'radius')
     .min(0.1)
     .max(10)
     .step(0.01)
@@ -23,7 +23,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .onFinishChange(update(mesh));
 
   folder
-    .add(geometry.defaults.circle, 'segments')
+    .add(geometry.data.circle, 'segments')
     .min(3)
     .max(500)
     .step(1)
@@ -31,14 +31,14 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .onFinishChange(update(mesh));
 
   folder
-    .add(geometry.defaults.circle, 'thetaStart')
+    .add(geometry.data.circle, 'thetaStart')
     .min(0)
     .max(Math.PI * 2)
     .name('Theta start')
     .onFinishChange(update(mesh));
 
   folder
-    .add(geometry.defaults.circle, 'thetaLength')
+    .add(geometry.data.circle, 'thetaLength')
     .min(0)
     .max(Math.PI * 2)
     .setValue(Math.PI * 2)

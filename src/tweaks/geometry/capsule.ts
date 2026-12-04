@@ -14,7 +14,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
   folder.hide();
 
   folder
-    .add(geometry.defaults.capsule, 'radius')
+    .add(geometry.data.capsule, 'radius')
     .min(1)
     .max(20)
     .step(0.01)
@@ -22,7 +22,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .onFinishChange(update(mesh));
 
   folder
-    .add(geometry.defaults.capsule, 'height')
+    .add(geometry.data.capsule, 'height')
     .min(1)
     .max(20)
     .step(0.01)
@@ -30,7 +30,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .onFinishChange(update(mesh));
 
   folder
-    .add(geometry.defaults.capsule, 'capSegments')
+    .add(geometry.data.capsule, 'capSegments')
     .min(1)
     .max(20)
     .step(1)
@@ -38,7 +38,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .onFinishChange(update(mesh));
 
   folder
-    .add(geometry.defaults.capsule, 'radialSegments')
+    .add(geometry.data.capsule, 'radialSegments')
     .min(3)
     .max(20)
     .step(1)
@@ -46,7 +46,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .onFinishChange(update(mesh));
 
   folder
-    .add(geometry.defaults.capsule, 'heightSegments')
+    .add(geometry.data.capsule, 'heightSegments')
     .min(1)
     .max(20)
     .step(1)

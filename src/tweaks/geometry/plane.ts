@@ -31,14 +31,14 @@ export const build = (mesh: TweakableMesh, aeroplane: Aeroplane, parentFolder: G
 
   const planeControllers: Controller[] = [
     folder
-      .add(geometry.defaults.plane, 'width')
+      .add(geometry.data.plane, 'width')
       .min(1)
       .max(20)
       .step(1)
       .onFinishChange(update(mesh)),
 
     folder
-      .add(geometry.defaults.plane, 'height')
+      .add(geometry.data.plane, 'height')
       .min(1)
       .max(20)
       .step(1)
@@ -46,7 +46,7 @@ export const build = (mesh: TweakableMesh, aeroplane: Aeroplane, parentFolder: G
       .onFinishChange(update(mesh)),
 
     folder
-      .add(geometry.defaults.plane, 'widthSegments')
+      .add(geometry.data.plane, 'widthSegments')
       .min(1)
       .max(20)
       .step(1)
@@ -54,7 +54,7 @@ export const build = (mesh: TweakableMesh, aeroplane: Aeroplane, parentFolder: G
       .onFinishChange(update(mesh)),
 
     folder
-      .add(geometry.defaults.plane, 'heightSegments')
+      .add(geometry.data.plane, 'heightSegments')
       .min(1)
       .max(20)
       .step(1)

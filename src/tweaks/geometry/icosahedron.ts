@@ -14,7 +14,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
   folder.hide();
 
   folder
-    .add(geometry.defaults.icosahedron, 'radius')
+    .add(geometry.data.icosahedron, 'radius')
     .min(0)
     .max(30)
     .step(0.01)
@@ -23,7 +23,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .onFinishChange(update(mesh));
 
   folder
-    .add(geometry.defaults.icosahedron, 'detail')
+    .add(geometry.data.icosahedron, 'detail')
     .min(0)
     .max(30)
     .step(1)

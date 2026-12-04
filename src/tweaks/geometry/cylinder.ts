@@ -14,7 +14,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
   folder.hide();
 
   folder
-    .add(geometry.defaults.cylinder, 'radiusTop')
+    .add(geometry.data.cylinder, 'radiusTop')
     .min(0)
     .max(30)
     .step(0.01)
@@ -23,7 +23,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .onFinishChange(update(mesh));
 
   folder
-    .add(geometry.defaults.cylinder, 'radiusBottom')
+    .add(geometry.data.cylinder, 'radiusBottom')
     .min(0)
     .max(30)
     .step(0.01)
@@ -32,7 +32,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .onFinishChange(update(mesh));
 
   folder
-    .add(geometry.defaults.cylinder, 'height')
+    .add(geometry.data.cylinder, 'height')
     .min(1)
     .max(50)
     .step(0.001)
@@ -41,7 +41,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .onFinishChange(update(mesh));
 
   folder
-    .add(geometry.defaults.cylinder, 'radialSegments')
+    .add(geometry.data.cylinder, 'radialSegments')
     .min(3)
     .max(64)
     .step(1)
@@ -50,7 +50,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .onFinishChange(update(mesh));
 
   folder
-    .add(geometry.defaults.cylinder, 'heightSegments')
+    .add(geometry.data.cylinder, 'heightSegments')
     .min(1)
     .max(64)
     .step(1)
@@ -59,12 +59,12 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .onFinishChange(update(mesh));
 
   folder
-    .add(geometry.defaults.cylinder, 'openEnded')
+    .add(geometry.data.cylinder, 'openEnded')
     .name('Open ended')
     .onFinishChange(update(mesh));
 
   folder
-    .add(geometry.defaults.cylinder, 'thetaStart')
+    .add(geometry.data.cylinder, 'thetaStart')
     .min(0)
     .max(Math.PI * 2)
     .setValue(0)
@@ -72,7 +72,7 @@ export const build = (mesh: TweakableMesh, parentFolder: GUI): GUI => {
     .onFinishChange(update(mesh));
 
   folder
-    .add(geometry.defaults.cylinder, 'thetaLength')
+    .add(geometry.data.cylinder, 'thetaLength')
     .min(0)
     .max(Math.PI * 2)
     .setValue(Math.PI * 2)

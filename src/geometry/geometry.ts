@@ -1,92 +1,92 @@
 import * as THREE from 'three';
 
-import { defaults } from './defaults';
+import { data } from './data';
 import { type SupportedGeometry } from './supported';
 
 const createBoxGeometry = () => {
   return new THREE.BoxGeometry(
-    defaults.box.width,
-    defaults.box.height,
-    defaults.box.depth,
-    defaults.box.subdivisions.x,
-    defaults.box.subdivisions.y,
-    defaults.box.subdivisions.z,
+    data.box.width,
+    data.box.height,
+    data.box.depth,
+    data.box.subdivisions.x,
+    data.box.subdivisions.y,
+    data.box.subdivisions.z,
   );
 };
 
 const createCapsuleGeometry = () => {
   return new THREE.CapsuleGeometry(
-    defaults.capsule.radius,
-    defaults.capsule.height,
-    defaults.capsule.capSegments,
-    defaults.capsule.radialSegments,
-    defaults.capsule.heightSegments,
+    data.capsule.radius,
+    data.capsule.height,
+    data.capsule.capSegments,
+    data.capsule.radialSegments,
+    data.capsule.heightSegments,
   );
 };
 
 const createCircleGeometry = () => {
   return new THREE.CircleGeometry(
-    defaults.circle.radius,
-    defaults.circle.segments,
-    defaults.circle.thetaStart,
-    defaults.circle.thetaLength,
+    data.circle.radius,
+    data.circle.segments,
+    data.circle.thetaStart,
+    data.circle.thetaLength,
   );
 };
 
 const createConeGeometry = () => {
   return new THREE.ConeGeometry(
-    defaults.cone.radius,
-    defaults.cone.height,
-    defaults.cone.radialSegments,
-    defaults.cone.heightSegments,
-    defaults.cone.openEnded,
-    defaults.cone.thetaStart,
-    defaults.cone.thetaLength,
+    data.cone.radius,
+    data.cone.height,
+    data.cone.radialSegments,
+    data.cone.heightSegments,
+    data.cone.openEnded,
+    data.cone.thetaStart,
+    data.cone.thetaLength,
   );
 };
 
 const createCylinderGeometry = () => {
   return new THREE.CylinderGeometry(
-    defaults.cylinder.radiusTop,
-    defaults.cylinder.radiusBottom,
-    defaults.cylinder.height,
-    defaults.cylinder.radialSegments,
-    defaults.cylinder.heightSegments,
-    defaults.cylinder.openEnded,
-    defaults.cylinder.thetaStart,
-    defaults.cylinder.thetaLength,
+    data.cylinder.radiusTop,
+    data.cylinder.radiusBottom,
+    data.cylinder.height,
+    data.cylinder.radialSegments,
+    data.cylinder.heightSegments,
+    data.cylinder.openEnded,
+    data.cylinder.thetaStart,
+    data.cylinder.thetaLength,
   );
 };
 
 const createDodecahedronGeometry = () => {
-  return new THREE.DodecahedronGeometry(defaults.dodecahedron.radius, defaults.dodecahedron.detail);
+  return new THREE.DodecahedronGeometry(data.dodecahedron.radius, data.dodecahedron.detail);
 };
 
 const createIcosahedronGeometry = () => {
-  return new THREE.IcosahedronGeometry(defaults.icosahedron.radius, defaults.icosahedron.detail);
+  return new THREE.IcosahedronGeometry(data.icosahedron.radius, data.icosahedron.detail);
 };
 
 const createOctahedronGeometry = () => {
-  return new THREE.OctahedronGeometry(defaults.octahedron.radius, defaults.octahedron.detail);
+  return new THREE.OctahedronGeometry(data.octahedron.radius, data.octahedron.detail);
 };
 
 const createPlaneGeometry = () => {
   return new THREE.PlaneGeometry(
-    defaults.plane.width,
-    defaults.plane.height,
-    defaults.plane.widthSegments,
-    defaults.plane.heightSegments,
+    data.plane.width,
+    data.plane.height,
+    data.plane.widthSegments,
+    data.plane.heightSegments,
   );
 };
 
 const createRingGeometry = () => {
   return new THREE.RingGeometry(
-    defaults.ring.innerRadius,
-    defaults.ring.outerRadius,
-    defaults.ring.thetaSegments,
-    defaults.ring.phiSegments,
-    defaults.ring.thetaStart,
-    defaults.ring.thetaLength,
+    data.ring.innerRadius,
+    data.ring.outerRadius,
+    data.ring.thetaSegments,
+    data.ring.phiSegments,
+    data.ring.thetaStart,
+    data.ring.thetaLength,
   );
 };
 
