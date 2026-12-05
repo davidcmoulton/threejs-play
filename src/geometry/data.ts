@@ -1,3 +1,5 @@
+import { SupportedGeometry } from "./supported";
+
 type Box = {
   width: number;
   height: number;
@@ -76,6 +78,7 @@ type Ring = {
 };
 
 type Data = {
+  default: SupportedGeometry;
   box: Box;
   capsule: Capsule;
   circle: Circle;
@@ -89,6 +92,7 @@ type Data = {
 };
 
 export const data: Data = {
+  default: 'cone',
   box: {
     width: 1,
     height: 1,

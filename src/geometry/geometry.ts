@@ -103,6 +103,6 @@ const creators: Record<SupportedGeometry, () => THREE.BufferGeometry> = {
   ring: createRingGeometry,
 };
 
-export const selection: { current: SupportedGeometry } = { current: 'octahedron' };
+export const selection: { current: SupportedGeometry } = { current: data.default };
 
 export const create = (geometry: SupportedGeometry) => creators[geometry]();
