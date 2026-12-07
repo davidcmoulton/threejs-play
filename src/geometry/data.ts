@@ -1,4 +1,4 @@
-import { SupportedGeometry } from "./supported";
+import { type SupportedGeometry } from './supported';
 
 type Box = {
   width: number;
