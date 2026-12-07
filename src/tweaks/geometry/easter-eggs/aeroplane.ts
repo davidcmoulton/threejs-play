@@ -19,7 +19,7 @@ export const create = (): Aeroplane => {
   });
 
   const propMaterial = new THREE.MeshStandardMaterial({
-    color: 0x333333,
+    color: 0xffffff,
     roughness: 0.3,
     metalness: 0.8,
   });
