@@ -47,27 +47,27 @@ export const build = (mesh: TweakableMesh, tweaksGui: GUI): void => {
   const spinFunctions: SpinFunctions = {
     spinClockwise: {
       fn: spinOnce('y', 'positive', mesh, targetRotation),
-      name: 'Spin clockwise',
+      name: 'Spin +y',
     },
     spinAnticlockwise: {
       fn: spinOnce('y', 'negative', mesh, targetRotation),
-      name: 'Spin anticlockwise',
+      name: 'Spin -y',
     },
     spinForwards: {
       fn: spinOnce('x', 'positive', mesh, targetRotation),
-      name: 'Spin forwards',
+      name: 'Spin +x',
     },
     spinBackwards: {
       fn: spinOnce('x', 'negative', mesh, targetRotation),
-      name: 'Spin backwards',
+      name: 'Spin -x',
     },
     spinRight: {
       fn: spinOnce('z', 'negative', mesh, targetRotation),
-      name: 'Spin right',
+      name: 'Spin -z',
     },
     spinLeft: {
       fn: spinOnce('z', 'positive', mesh, targetRotation),
-      name: 'Spin left',
+      name: 'Spin +z',
     },
   };
 
